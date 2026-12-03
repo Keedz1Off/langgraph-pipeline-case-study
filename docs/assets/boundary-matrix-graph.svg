@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="2250" viewBox="0 0 2100 2250" role="img" aria-labelledby="title desc">
+<title id="title">Boundary matrix graph</title>
+<desc id="desc">Repository-backed groups and their checks. Colors identify groups, not pass or fail.</desc>
+<rect width="100%" height="100%" fill="#0e1726"/>
+<text x="70" y="42" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="46" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">LangGraph integration / Boundary graph</text>
+<text x="73" y="110" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="25" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">4 groups  /  22 matrix rows  /  source 4a89ba7d8d</text>
+<circle cx="1015" cy="213" r="12" fill="#8da0bd" stroke="#8da0bd" stroke-width="2"/>
+<text x="1015" y="170" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="700" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">SOURCE INDEX</text>
+<path d="M 1015 213 Q 817.5 454.0 690 695.0" fill="none" stroke="#526681" stroke-width="2"/>
+<path d="M 1015 213 Q 1202.5 454.0 1320 695.0" fill="none" stroke="#526681" stroke-width="2"/>
+<path d="M 1015 213 Q 817.5 910.25 690 1607.5" fill="none" stroke="#526681" stroke-width="2"/>
+<path d="M 1015 213 Q 1202.5 910.25 1320 1607.5" fill="none" stroke="#526681" stroke-width="2"/>
+<path d="M 690 695.0 Q 345.0 538.75 110 382.5" fill="none" stroke="#60c9eb" stroke-width="1"/>
+<path d="M 690 695.0 Q 345.0 601.25 110 507.5" fill="none" stroke="#60c9eb" stroke-width="1"/>
+<path d="M 690 695.0 Q 345.0 663.75 110 632.5" fill="none" stroke="#60c9eb" stroke-width="1"/>
+<path d="M 690 695.0 Q 345.0 726.25 110 757.5" fill="none" stroke="#60c9eb" stroke-width="1"/>
+<path d="M 690 695.0 Q 345.0 788.75 110 882.5" fill="none" stroke="#60c9eb" stroke-width="1"/>
+<path d="M 690 695.0 Q 345.0 851.25 110 1007.5" fill="none" stroke="#60c9eb" stroke-width="1"/>
+<path d="M 1320 695.0 Q 1467.5 601.25 1505 507.5" fill="none" stroke="#76e5b6" stroke-width="1"/>
+<path d="M 1320 695.0 Q 1467.5 663.75 1505 632.5" fill="none" stroke="#76e5b6" stroke-width="1"/>
+<path d="M 1320 695.0 Q 1467.5 726.25 1505 757.5" fill="none" stroke="#76e5b6" stroke-width="1"/>
+<path d="M 1320 695.0 Q 1467.5 788.75 1505 882.5" fill="none" stroke="#76e5b6" stroke-width="1"/>
+<path d="M 690 1607.5 Q 345.0 1420.0 110 1232.5" fill="none" stroke="#f0bc78" stroke-width="1"/>
+<path d="M 690 1607.5 Q 345.0 1482.5 110 1357.5" fill="none" stroke="#f0bc78" stroke-width="1"/>
+<path d="M 690 1607.5 Q 345.0 1545.0 110 1482.5" fill="none" stroke="#f0bc78" stroke-width="1"/>
+<path d="M 690 1607.5 Q 345.0 1607.5 110 1607.5" fill="none" stroke="#f0bc78" stroke-width="1"/>
+<path d="M 690 1607.5 Q 345.0 1670.0 110 1732.5" fill="none" stroke="#f0bc78" stroke-width="1"/>
+<path d="M 690 1607.5 Q 345.0 1732.5 110 1857.5" fill="none" stroke="#f0bc78" stroke-width="1"/>
+<path d="M 690 1607.5 Q 345.0 1795.0 110 1982.5" fill="none" stroke="#f0bc78" stroke-width="1"/>
+<path d="M 1320 1607.5 Q 1467.5 1482.5 1505 1357.5" fill="none" stroke="#bba5f4" stroke-width="1"/>
+<path d="M 1320 1607.5 Q 1467.5 1545.0 1505 1482.5" fill="none" stroke="#bba5f4" stroke-width="1"/>
+<path d="M 1320 1607.5 Q 1467.5 1607.5 1505 1607.5" fill="none" stroke="#bba5f4" stroke-width="1"/>
+<path d="M 1320 1607.5 Q 1467.5 1670.0 1505 1732.5" fill="none" stroke="#bba5f4" stroke-width="1"/>
+<path d="M 1320 1607.5 Q 1467.5 1732.5 1505 1857.5" fill="none" stroke="#bba5f4" stroke-width="1"/>
+<circle cx="690" cy="695.0" r="30" fill="#0e1726" stroke="#60c9eb" stroke-width="3"/>
+<circle cx="690" cy="695.0" r="9" fill="#60c9eb" stroke="#60c9eb" stroke-width="2"/>
+<text x="690" y="617.0" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="27" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">ACCESS</text>
+<text x="690" y="740.0" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">6 checks</text>
+<circle cx="110" cy="382.5" r="11" fill="#0e1726" stroke="#60c9eb" stroke-width="3"/>
+<circle cx="110" cy="382.5" r="4" fill="#60c9eb" stroke="#60c9eb" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="354.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B01</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="386.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">User -&gt; another user&#x27;s thread</text>
+</a>
+<circle cx="110" cy="507.5" r="11" fill="#0e1726" stroke="#60c9eb" stroke-width="3"/>
+<circle cx="110" cy="507.5" r="4" fill="#60c9eb" stroke="#60c9eb" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="479.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B02</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="511.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Tenant -&gt; another tenant</text>
+</a>
+<circle cx="110" cy="632.5" r="11" fill="#0e1726" stroke="#60c9eb" stroke-width="3"/>
+<circle cx="110" cy="632.5" r="4" fill="#60c9eb" stroke="#60c9eb" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="604.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B03</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="636.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Thread -&gt; another thread</text>
+</a>
+<circle cx="110" cy="757.5" r="11" fill="#0e1726" stroke="#60c9eb" stroke-width="3"/>
+<circle cx="110" cy="757.5" r="4" fill="#60c9eb" stroke="#60c9eb" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="729.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B04</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="761.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">User -&gt; note store</text>
+</a>
+<circle cx="110" cy="882.5" r="11" fill="#0e1726" stroke="#60c9eb" stroke-width="3"/>
+<circle cx="110" cy="882.5" r="4" fill="#60c9eb" stroke="#60c9eb" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="854.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B05</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="886.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Namespace -&gt; note lookup</text>
+</a>
+<circle cx="110" cy="1007.5" r="11" fill="#0e1726" stroke="#60c9eb" stroke-width="3"/>
+<circle cx="110" cy="1007.5" r="4" fill="#60c9eb" stroke="#60c9eb" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="979.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B06</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="1011.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Same user&#x27;s threads -&gt; shared notes</text>
+</a>
+<circle cx="1320" cy="695.0" r="30" fill="#0e1726" stroke="#76e5b6" stroke-width="3"/>
+<circle cx="1320" cy="695.0" r="9" fill="#76e5b6" stroke="#76e5b6" stroke-width="2"/>
+<text x="1320" y="617.0" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="27" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">APPROVAL</text>
+<text x="1320" y="740.0" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">4 checks</text>
+<circle cx="1505" cy="507.5" r="11" fill="#0e1726" stroke="#76e5b6" stroke-width="3"/>
+<circle cx="1505" cy="507.5" r="4" fill="#76e5b6" stroke="#76e5b6" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="479.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B07</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="511.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Decision -&gt; workflow resume</text>
+</a>
+<circle cx="1505" cy="632.5" r="11" fill="#0e1726" stroke="#76e5b6" stroke-width="3"/>
+<circle cx="1505" cy="632.5" r="4" fill="#76e5b6" stroke="#76e5b6" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="604.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B08</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="636.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Decision input -&gt; schema</text>
+</a>
+<circle cx="1505" cy="757.5" r="11" fill="#0e1726" stroke="#76e5b6" stroke-width="3"/>
+<circle cx="1505" cy="757.5" r="4" fill="#76e5b6" stroke="#76e5b6" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="729.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B09</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="761.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Pending or denied action -&gt; execution</text>
+</a>
+<circle cx="1505" cy="882.5" r="11" fill="#0e1726" stroke="#76e5b6" stroke-width="3"/>
+<circle cx="1505" cy="882.5" r="4" fill="#76e5b6" stroke="#76e5b6" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="854.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B10</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="886.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Sequential repeat -&gt; execution</text>
+</a>
+<circle cx="690" cy="1607.5" r="30" fill="#0e1726" stroke="#f0bc78" stroke-width="3"/>
+<circle cx="690" cy="1607.5" r="9" fill="#f0bc78" stroke="#f0bc78" stroke-width="2"/>
+<text x="690" y="1529.5" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="27" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">PERSISTENCE</text>
+<text x="690" y="1652.5" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">7 checks</text>
+<circle cx="110" cy="1232.5" r="11" fill="#0e1726" stroke="#f0bc78" stroke-width="3"/>
+<circle cx="110" cy="1232.5" r="4" fill="#f0bc78" stroke="#f0bc78" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="1204.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B11</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="1236.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Clean restart -&gt; saved state</text>
+</a>
+<circle cx="110" cy="1357.5" r="11" fill="#0e1726" stroke="#f0bc78" stroke-width="3"/>
+<circle cx="110" cy="1357.5" r="4" fill="#f0bc78" stroke="#f0bc78" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="1329.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B12</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="1361.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">In-memory notes -&gt; new process</text>
+</a>
+<circle cx="110" cy="1482.5" r="11" fill="#0e1726" stroke="#f0bc78" stroke-width="3"/>
+<circle cx="110" cy="1482.5" r="4" fill="#f0bc78" stroke="#f0bc78" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="1454.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B13</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="1486.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Sync store -&gt; async store</text>
+</a>
+<circle cx="110" cy="1607.5" r="11" fill="#0e1726" stroke="#f0bc78" stroke-width="3"/>
+<circle cx="110" cy="1607.5" r="4" fill="#f0bc78" stroke="#f0bc78" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="1579.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B14</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="1611.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Process interruption -&gt; open transaction</text>
+</a>
+<circle cx="110" cy="1732.5" r="11" fill="#0e1726" stroke="#f0bc78" stroke-width="3"/>
+<circle cx="110" cy="1732.5" r="4" fill="#f0bc78" stroke="#f0bc78" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="1704.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B15</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="1736.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Process interruption -&gt; committed transaction</text>
+</a>
+<circle cx="110" cy="1857.5" r="11" fill="#0e1726" stroke="#f0bc78" stroke-width="3"/>
+<circle cx="110" cy="1857.5" r="4" fill="#f0bc78" stroke="#f0bc78" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="1829.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B16</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="1861.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Process interruption -&gt; SQLite files</text>
+</a>
+<circle cx="110" cy="1982.5" r="11" fill="#0e1726" stroke="#f0bc78" stroke-width="3"/>
+<circle cx="110" cy="1982.5" r="4" fill="#f0bc78" stroke="#f0bc78" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="1954.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B17</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="136" y="1986.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Rollback -&gt; authorized retry</text>
+</a>
+<circle cx="1320" cy="1607.5" r="30" fill="#0e1726" stroke="#bba5f4" stroke-width="3"/>
+<circle cx="1320" cy="1607.5" r="9" fill="#bba5f4" stroke="#bba5f4" stroke-width="2"/>
+<text x="1320" y="1529.5" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="27" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">CONCURRENCY</text>
+<text x="1320" y="1652.5" dominant-baseline="text-before-edge" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">5 checks</text>
+<circle cx="1505" cy="1357.5" r="11" fill="#0e1726" stroke="#bba5f4" stroke-width="3"/>
+<circle cx="1505" cy="1357.5" r="4" fill="#bba5f4" stroke="#bba5f4" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="1329.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B18</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="1361.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Terminal ledger status -&gt; workflow checkpoint</text>
+</a>
+<circle cx="1505" cy="1482.5" r="11" fill="#0e1726" stroke="#bba5f4" stroke-width="3"/>
+<circle cx="1505" cy="1482.5" r="4" fill="#bba5f4" stroke="#bba5f4" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="1454.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B19</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="1486.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Overlapping approvals -&gt; saved record</text>
+</a>
+<circle cx="1505" cy="1607.5" r="11" fill="#0e1726" stroke="#bba5f4" stroke-width="3"/>
+<circle cx="1505" cy="1607.5" r="4" fill="#bba5f4" stroke="#bba5f4" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="1579.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B20</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="1611.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Overlapping approvals -&gt; execution attempt</text>
+</a>
+<circle cx="1505" cy="1732.5" r="11" fill="#0e1726" stroke="#bba5f4" stroke-width="3"/>
+<circle cx="1505" cy="1732.5" r="4" fill="#bba5f4" stroke="#bba5f4" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="1704.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B21</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="1736.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Conflicting decisions -&gt; final ledger</text>
+</a>
+<circle cx="1505" cy="1857.5" r="11" fill="#0e1726" stroke="#bba5f4" stroke-width="3"/>
+<circle cx="1505" cy="1857.5" r="4" fill="#bba5f4" stroke="#bba5f4" stroke-width="2"/>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="1829.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#f0f5ff" stroke="#0e1726" stroke-width="5" paint-order="stroke">B22</text>
+</a>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json">
+<text x="1531" y="1861.5" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Different actions -&gt; shared storage</text>
+</a>
+<path d="M 70 2097 Q 1050.0 2097.0 2030 2097" fill="none" stroke="#526681" stroke-width="1"/>
+<text x="73" y="2115" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Large nodes: groups. Small nodes: indexed checks. Colors identify groups, not pass or fail.</text>
+<text x="73" y="2152" dominant-baseline="text-before-edge" text-anchor="start" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="400" fill="#b2c2d7" stroke="#0e1726" stroke-width="5" paint-order="stroke">Reading groups organize 22 recorded boundaries; the historical run contains 73 cases.</text>
+</svg>

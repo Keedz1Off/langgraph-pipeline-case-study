@@ -8,11 +8,24 @@ A local Python application uses LangGraph to save conversation state and pause a
 
 | Open | What you will find |
 | --- | --- |
+| [Boundary graph](#boundary-graph) | View the indexed checks and download PNG, SVG or editable Canvas files. |
 | [Application architecture](#application-architecture) | See where the app stores notes, approvals and execution records. |
 | [Testing pipeline](#testing-pipeline) · [Worked example](CASE-STUDY.md) | Follow an approval rule from its test to the saved result. |
 | [Matrix](MATRIX.md) · [Recorded results](evidence/results.json) | Find the tested properties, individual outcomes and the three measured failures. |
 | [Local lab](lab/README.md) · [GitHub Actions](#github-actions) | Choose between the local runtime suite and the checks on the saved evidence. |
 | [Pipeline update](PIPELINE.md#github-actions-update) | See the added CI stages, output artifacts and remaining automation work. |
+
+## Boundary graph
+
+![Boundary matrix graph](docs/assets/boundary-matrix-graph.png)
+
+The graph organizes 22 matrix rows into 4 groups. Colors identify groups, not outcomes. Gray connections show index membership.
+
+Reading groups organize 22 recorded boundaries; the historical run contains 73 cases.
+
+Download: [PNG](docs/assets/boundary-matrix-graph.png?raw=true) · [SVG](docs/assets/boundary-matrix-graph.svg?raw=true) · [Obsidian Canvas](docs/assets/boundary-matrix-graph.canvas?raw=true) · [JSON source](docs/assets/boundary-matrix-graph.json?raw=true) · [All formats ZIP](docs/assets/boundary-matrix-graph.zip?raw=true)
+
+Layout inspired by [Sera5imSec's boundary matrix graph](https://github.com/Sera5imSec/eks-boundary-matrix-ci/blob/main/docs/assets/boundary-matrix-graph.png).
 
 ## Boundaries, tests and evidence
 

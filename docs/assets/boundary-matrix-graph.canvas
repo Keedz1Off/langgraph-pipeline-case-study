@@ -1,0 +1,457 @@
+{
+  "nodes": [
+    {
+      "id": "index",
+      "type": "text",
+      "x": 875,
+      "y": 168,
+      "width": 280,
+      "height": 100,
+      "text": "# LangGraph integration\nSource snapshot `4a89ba7d8dee99694b6054a73658485d31ca4d83`"
+    },
+    {
+      "id": "group-ACCESS",
+      "type": "text",
+      "x": 540,
+      "y": 630.0,
+      "width": 300,
+      "height": 125,
+      "color": "1",
+      "text": "## ACCESS\n6 matrix rows"
+    },
+    {
+      "id": "case-B01",
+      "type": "text",
+      "x": 135,
+      "y": 352.5,
+      "width": 400,
+      "height": 115,
+      "color": "1",
+      "text": "### B01\nUser → another user's thread\n\nOnly the owner may read, change, inspect history, or delete the thread.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B02",
+      "type": "text",
+      "x": 135,
+      "y": 477.5,
+      "width": 400,
+      "height": 115,
+      "color": "1",
+      "text": "### B02\nTenant → another tenant\n\nA matching user ID in a different tenant grants no access.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B03",
+      "type": "text",
+      "x": 135,
+      "y": 602.5,
+      "width": 400,
+      "height": 115,
+      "color": "1",
+      "text": "### B03\nThread → another thread\n\nState, history, and deletion stay scoped to the selected thread.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B04",
+      "type": "text",
+      "x": 135,
+      "y": 727.5,
+      "width": 400,
+      "height": 115,
+      "color": "1",
+      "text": "### B04\nUser → note store\n\nNote reads, searches, and deletes stay scoped to the user.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B05",
+      "type": "text",
+      "x": 135,
+      "y": 852.5,
+      "width": 400,
+      "height": 115,
+      "color": "1",
+      "text": "### B05\nNamespace → note lookup\n\nDistinct test namespaces select their own data.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B06",
+      "type": "text",
+      "x": 135,
+      "y": 977.5,
+      "width": 400,
+      "height": 115,
+      "color": "1",
+      "text": "### B06\nSame user's threads → shared notes\n\nThe same user can access their shared notes across threads.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "group-APPROVAL",
+      "type": "text",
+      "x": 1170,
+      "y": 630.0,
+      "width": 300,
+      "height": 125,
+      "color": "2",
+      "text": "## APPROVAL\n4 matrix rows"
+    },
+    {
+      "id": "case-B07",
+      "type": "text",
+      "x": 1530,
+      "y": 477.5,
+      "width": 455,
+      "height": 115,
+      "color": "2",
+      "text": "### B07\nDecision → workflow resume\n\nThe caller must own the action, be allowed to approve, and present the matching action reference.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B08",
+      "type": "text",
+      "x": 1530,
+      "y": 602.5,
+      "width": 455,
+      "height": 115,
+      "color": "2",
+      "text": "### B08\nDecision input → schema\n\nInvalid input is rejected. Corrected input is accepted.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B09",
+      "type": "text",
+      "x": 1530,
+      "y": 727.5,
+      "width": 455,
+      "height": 115,
+      "color": "2",
+      "text": "### B09\nPending or denied action → execution\n\nThe ledger has zero execution records while pending and after ordinary denial.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B10",
+      "type": "text",
+      "x": 1530,
+      "y": 852.5,
+      "width": 455,
+      "height": 115,
+      "color": "2",
+      "text": "### B10\nSequential repeat → execution\n\nA later approval of the same action adds no second execution.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "group-PERSISTENCE",
+      "type": "text",
+      "x": 540,
+      "y": 1542.5,
+      "width": 300,
+      "height": 125,
+      "color": "3",
+      "text": "## PERSISTENCE\n7 matrix rows"
+    },
+    {
+      "id": "case-B11",
+      "type": "text",
+      "x": 135,
+      "y": 1202.5,
+      "width": 400,
+      "height": 115,
+      "color": "3",
+      "text": "### B11\nClean restart → saved state\n\nA new process can recover checkpoints, notes, and pending decisions.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B12",
+      "type": "text",
+      "x": 135,
+      "y": 1327.5,
+      "width": 400,
+      "height": 115,
+      "color": "3",
+      "text": "### B12\nIn-memory notes → new process\n\nIn-memory notes disappear. Persisted workflow state survives.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B13",
+      "type": "text",
+      "x": 135,
+      "y": 1452.5,
+      "width": 400,
+      "height": 115,
+      "color": "3",
+      "text": "### B13\nSync store → async store\n\nThe other adapter can read committed notes after reopening the database.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B14",
+      "type": "text",
+      "x": 135,
+      "y": 1577.5,
+      "width": 400,
+      "height": 115,
+      "color": "3",
+      "text": "### B14\nProcess interruption → open transaction\n\nUncommitted execution data rolls back. Previously saved data survives.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B15",
+      "type": "text",
+      "x": 135,
+      "y": 1702.5,
+      "width": 400,
+      "height": 115,
+      "color": "3",
+      "text": "### B15\nProcess interruption → committed transaction\n\nCommitted approval and its one execution record survive.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B16",
+      "type": "text",
+      "x": 135,
+      "y": 1827.5,
+      "width": 400,
+      "height": 115,
+      "color": "3",
+      "text": "### B16\nProcess interruption → SQLite files\n\nSaved notes and checkpoints remain readable and integrity checks pass.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B17",
+      "type": "text",
+      "x": 135,
+      "y": 1952.5,
+      "width": 400,
+      "height": 115,
+      "color": "3",
+      "text": "### B17\nRollback → authorized retry\n\nThe retry completes the workflow and records one execution.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "group-CONCURRENCY",
+      "type": "text",
+      "x": 1170,
+      "y": 1542.5,
+      "width": 300,
+      "height": 125,
+      "color": "4",
+      "text": "## CONCURRENCY\n5 matrix rows"
+    },
+    {
+      "id": "case-B18",
+      "type": "text",
+      "x": 1530,
+      "y": 1327.5,
+      "width": 455,
+      "height": 115,
+      "color": "4",
+      "text": "### B18\nTerminal ledger status → workflow checkpoint\n\nA terminal ledger status corresponds to a terminal workflow.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B19",
+      "type": "text",
+      "x": 1530,
+      "y": 1452.5,
+      "width": 455,
+      "height": 115,
+      "color": "4",
+      "text": "### B19\nOverlapping approvals → saved record\n\nAt most one execution row is stored for the same action.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B20",
+      "type": "text",
+      "x": 1530,
+      "y": 1577.5,
+      "width": 455,
+      "height": 115,
+      "color": "4",
+      "text": "### B20\nOverlapping approvals → execution attempt\n\nAt most one execution attempt occurs for the same action.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B21",
+      "type": "text",
+      "x": 1530,
+      "y": 1702.5,
+      "width": 455,
+      "height": 115,
+      "color": "4",
+      "text": "### B21\nConflicting decisions → final ledger\n\nA denied action has no execution record.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    },
+    {
+      "id": "case-B22",
+      "type": "text",
+      "x": 1530,
+      "y": 1827.5,
+      "width": 455,
+      "height": 115,
+      "color": "4",
+      "text": "### B22\nDifferent actions → shared storage\n\nEach action retains its own decision and execution record.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "index-group-ACCESS",
+      "fromNode": "index",
+      "fromSide": "bottom",
+      "toNode": "group-ACCESS",
+      "toSide": "top"
+    },
+    {
+      "id": "group-ACCESS-case-B01",
+      "fromNode": "group-ACCESS",
+      "fromSide": "left",
+      "toNode": "case-B01",
+      "toSide": "left"
+    },
+    {
+      "id": "group-ACCESS-case-B02",
+      "fromNode": "group-ACCESS",
+      "fromSide": "left",
+      "toNode": "case-B02",
+      "toSide": "left"
+    },
+    {
+      "id": "group-ACCESS-case-B03",
+      "fromNode": "group-ACCESS",
+      "fromSide": "left",
+      "toNode": "case-B03",
+      "toSide": "left"
+    },
+    {
+      "id": "group-ACCESS-case-B04",
+      "fromNode": "group-ACCESS",
+      "fromSide": "left",
+      "toNode": "case-B04",
+      "toSide": "left"
+    },
+    {
+      "id": "group-ACCESS-case-B05",
+      "fromNode": "group-ACCESS",
+      "fromSide": "left",
+      "toNode": "case-B05",
+      "toSide": "left"
+    },
+    {
+      "id": "group-ACCESS-case-B06",
+      "fromNode": "group-ACCESS",
+      "fromSide": "left",
+      "toNode": "case-B06",
+      "toSide": "left"
+    },
+    {
+      "id": "index-group-APPROVAL",
+      "fromNode": "index",
+      "fromSide": "bottom",
+      "toNode": "group-APPROVAL",
+      "toSide": "top"
+    },
+    {
+      "id": "group-APPROVAL-case-B07",
+      "fromNode": "group-APPROVAL",
+      "fromSide": "right",
+      "toNode": "case-B07",
+      "toSide": "left"
+    },
+    {
+      "id": "group-APPROVAL-case-B08",
+      "fromNode": "group-APPROVAL",
+      "fromSide": "right",
+      "toNode": "case-B08",
+      "toSide": "left"
+    },
+    {
+      "id": "group-APPROVAL-case-B09",
+      "fromNode": "group-APPROVAL",
+      "fromSide": "right",
+      "toNode": "case-B09",
+      "toSide": "left"
+    },
+    {
+      "id": "group-APPROVAL-case-B10",
+      "fromNode": "group-APPROVAL",
+      "fromSide": "right",
+      "toNode": "case-B10",
+      "toSide": "left"
+    },
+    {
+      "id": "index-group-PERSISTENCE",
+      "fromNode": "index",
+      "fromSide": "bottom",
+      "toNode": "group-PERSISTENCE",
+      "toSide": "top"
+    },
+    {
+      "id": "group-PERSISTENCE-case-B11",
+      "fromNode": "group-PERSISTENCE",
+      "fromSide": "left",
+      "toNode": "case-B11",
+      "toSide": "left"
+    },
+    {
+      "id": "group-PERSISTENCE-case-B12",
+      "fromNode": "group-PERSISTENCE",
+      "fromSide": "left",
+      "toNode": "case-B12",
+      "toSide": "left"
+    },
+    {
+      "id": "group-PERSISTENCE-case-B13",
+      "fromNode": "group-PERSISTENCE",
+      "fromSide": "left",
+      "toNode": "case-B13",
+      "toSide": "left"
+    },
+    {
+      "id": "group-PERSISTENCE-case-B14",
+      "fromNode": "group-PERSISTENCE",
+      "fromSide": "left",
+      "toNode": "case-B14",
+      "toSide": "left"
+    },
+    {
+      "id": "group-PERSISTENCE-case-B15",
+      "fromNode": "group-PERSISTENCE",
+      "fromSide": "left",
+      "toNode": "case-B15",
+      "toSide": "left"
+    },
+    {
+      "id": "group-PERSISTENCE-case-B16",
+      "fromNode": "group-PERSISTENCE",
+      "fromSide": "left",
+      "toNode": "case-B16",
+      "toSide": "left"
+    },
+    {
+      "id": "group-PERSISTENCE-case-B17",
+      "fromNode": "group-PERSISTENCE",
+      "fromSide": "left",
+      "toNode": "case-B17",
+      "toSide": "left"
+    },
+    {
+      "id": "index-group-CONCURRENCY",
+      "fromNode": "index",
+      "fromSide": "bottom",
+      "toNode": "group-CONCURRENCY",
+      "toSide": "top"
+    },
+    {
+      "id": "group-CONCURRENCY-case-B18",
+      "fromNode": "group-CONCURRENCY",
+      "fromSide": "right",
+      "toNode": "case-B18",
+      "toSide": "left"
+    },
+    {
+      "id": "group-CONCURRENCY-case-B19",
+      "fromNode": "group-CONCURRENCY",
+      "fromSide": "right",
+      "toNode": "case-B19",
+      "toSide": "left"
+    },
+    {
+      "id": "group-CONCURRENCY-case-B20",
+      "fromNode": "group-CONCURRENCY",
+      "fromSide": "right",
+      "toNode": "case-B20",
+      "toSide": "left"
+    },
+    {
+      "id": "group-CONCURRENCY-case-B21",
+      "fromNode": "group-CONCURRENCY",
+      "fromSide": "right",
+      "toNode": "case-B21",
+      "toSide": "left"
+    },
+    {
+      "id": "group-CONCURRENCY-case-B22",
+      "fromNode": "group-CONCURRENCY",
+      "fromSide": "right",
+      "toNode": "case-B22",
+      "toSide": "left"
+    }
+  ]
+}
