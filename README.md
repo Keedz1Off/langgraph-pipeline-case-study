@@ -1,5 +1,9 @@
 # LangGraph integration testing case study
 
+<!-- matrixbound-navigation -->
+**[Начать с объяснения](GUIDE.md)** · [Читать матрицы без большого JSON](MATRICES.md) · [Основной метод MatrixBound](https://github.com/Keedz1Off/MatrixBound) · [Контекст для ИИ](AI_CONTEXT.md)
+<!-- /matrixbound-navigation -->
+
 A local Python application uses LangGraph to save conversation state and pause actions for approval. This case study checks access controls, approval rules, and recovery behavior with synthetic users and SQLite. The recorded run had **70 passes and 3 failures across 73 cases**.
 
 [Application architecture](#application-architecture) · [Testing pipeline](#testing-pipeline) · [Pipeline update](PIPELINE.md#github-actions-update) · [Results and reading order](#results-and-reading-order)
