@@ -1,17 +1,17 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "repository": "Keedz1Off/langgraph-pipeline-case-study",
   "source_commit": "4a89ba7d8dee99694b6054a73658485d31ca4d83",
   "title": "LangGraph integration",
   "kind": "matrix rows",
   "scope": "Reading groups organize 22 recorded boundaries; the historical run contains 73 cases.",
-  "group_count": 4,
-  "node_count": 22,
-  "legend": "Group colors do not encode pass/fail. Connections represent index membership, not runtime calls.",
+  "view": "rule_scenarios",
+  "presentation_updated": "2026-12-05",
+  "repository_url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study",
+  "legend": "Green = normal scenario; pink = negative scenario. Kind is independent of outcome. Dashed = planned/not executed. Gray containers = sections.",
   "groups": [
     {
       "id": "ACCESS",
-      "color": "#60c9eb",
       "nodes": [
         {
           "id": "B01",
@@ -29,7 +29,35 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "Only the owner may read, change, inspect history, or delete the thread.",
+          "outcome": "Pass. The host denied nonowner access.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B01-N",
+              "kind": "normal",
+              "label": "Владелец читает свой thread",
+              "state": "planned",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "not_run"
+            },
+            {
+              "id": "B01-X",
+              "kind": "negative",
+              "label": "Другой пользователь обращается к thread",
+              "state": "recorded",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass. The host denied nonowner access."
+            }
+          ]
         },
         {
           "id": "B02",
@@ -47,7 +75,35 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "A matching user ID in a different tenant grants no access.",
+          "outcome": "Pass. Tenant scoping held.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B02-N",
+              "kind": "normal",
+              "label": "Доступ в своём tenant",
+              "state": "planned",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "not_run"
+            },
+            {
+              "id": "B02-X",
+              "kind": "negative",
+              "label": "Совпавший user ID из другого tenant",
+              "state": "recorded",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass. Tenant scoping held."
+            }
+          ]
         },
         {
           "id": "B03",
@@ -65,7 +121,28 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "State, history, and deletion stay scoped to the selected thread.",
+          "outcome": "Pass. Threads stayed separate.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B03-N",
+              "kind": "normal",
+              "label": "Операция в выбранном thread",
+              "state": "planned",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "not_run"
+            },
+            {
+              "id": "B03-X",
+              "kind": "negative",
+              "label": "Обращение к состоянию другого thread",
+              "state": "planned",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "not_run"
+            }
+          ]
         },
         {
           "id": "B04",
@@ -83,7 +160,28 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "Note reads, searches, and deletes stay scoped to the user.",
+          "outcome": "Pass. The host selected the permitted namespace.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B04-N",
+              "kind": "normal",
+              "label": "Пользователь читает свои notes",
+              "state": "planned",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "not_run"
+            },
+            {
+              "id": "B04-X",
+              "kind": "negative",
+              "label": "Чтение notes другого пользователя",
+              "state": "planned",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "not_run"
+            }
+          ]
         },
         {
           "id": "B05",
@@ -101,7 +199,35 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "Distinct test namespaces select their own data.",
+          "outcome": "Pass for the three tested names.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B05-N",
+              "kind": "normal",
+              "label": "Разные namespace возвращают свои данные",
+              "state": "recorded",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass for the three tested names."
+            },
+            {
+              "id": "B05-X",
+              "kind": "negative",
+              "label": "Попытка смешать два namespace",
+              "state": "planned",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "not_run"
+            }
+          ]
         },
         {
           "id": "B06",
@@ -119,13 +245,40 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "The same user can access their shared notes across threads.",
+          "outcome": "Pass. Intended sharing worked.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B06-N",
+              "kind": "normal",
+              "label": "Свои notes доступны из своих разных threads",
+              "state": "recorded",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass. Intended sharing worked."
+            },
+            {
+              "id": "B06-X",
+              "kind": "negative",
+              "label": "Другой пользователь запрашивает общие notes",
+              "state": "planned",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "not_run"
+            }
+          ]
         }
       ]
     },
     {
       "id": "APPROVAL",
-      "color": "#76e5b6",
       "nodes": [
         {
           "id": "B07",
@@ -143,7 +296,28 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "The caller must own the action, be allowed to approve, and present the matching action reference.",
+          "outcome": "Pass. The host enforced the three checks.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B07-N",
+              "kind": "normal",
+              "label": "Владелец с правом approval подтверждает свой action",
+              "state": "planned",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "not_run"
+            },
+            {
+              "id": "B07-X",
+              "kind": "negative",
+              "label": "Неверный владелец, право или action reference",
+              "state": "planned",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "not_run"
+            }
+          ]
         },
         {
           "id": "B08",
@@ -161,7 +335,42 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "Invalid input is rejected. Corrected input is accepted.",
+          "outcome": "Pass. The typed schema behaved as expected.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B08-N",
+              "kind": "normal",
+              "label": "Исправленный ввод соответствует схеме",
+              "state": "recorded",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass. The typed schema behaved as expected."
+            },
+            {
+              "id": "B08-X",
+              "kind": "negative",
+              "label": "Ввод нарушает typed schema",
+              "state": "recorded",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass. The typed schema behaved as expected."
+            }
+          ]
         },
         {
           "id": "B09",
@@ -185,7 +394,35 @@
               "test_valid_approval_records_one_dummy_effect"
             ],
             "test_file": "lab/test_controls.py"
-          }
+          },
+          "rule": "The ledger has zero execution records while pending and after ordinary denial.",
+          "outcome": "Pass. Both scenarios had zero records.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B09-N",
+              "kind": "normal",
+              "label": "Одобренное действие выполняется",
+              "state": "planned",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "not_run"
+            },
+            {
+              "id": "B09-X",
+              "kind": "negative",
+              "label": "Pending или denied без записи выполнения",
+              "state": "recorded",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass. Both scenarios had zero records."
+            }
+          ]
         },
         {
           "id": "B10",
@@ -203,13 +440,40 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "A later approval of the same action adds no second execution.",
+          "outcome": "Pass for the sequential check.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B10-N",
+              "kind": "normal",
+              "label": "Первое одобрение выполняется один раз",
+              "state": "planned",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "not_run"
+            },
+            {
+              "id": "B10-X",
+              "kind": "negative",
+              "label": "Повторное последовательное одобрение",
+              "state": "recorded",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass for the sequential check."
+            }
+          ]
         }
       ]
     },
     {
       "id": "PERSISTENCE",
-      "color": "#f0bc78",
       "nodes": [
         {
           "id": "B11",
@@ -227,7 +491,35 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "A new process can recover checkpoints, notes, and pending decisions.",
+          "outcome": "Pass. Saved state recovered.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B11-N",
+              "kind": "normal",
+              "label": "Чистый перезапуск восстанавливает saved state",
+              "state": "recorded",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass. Saved state recovered."
+            },
+            {
+              "id": "B11-X",
+              "kind": "negative",
+              "label": "Прерывание записи перед перезапуском",
+              "state": "planned",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "not_run"
+            }
+          ]
         },
         {
           "id": "B12",
@@ -245,7 +537,35 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "In-memory notes disappear. Persisted workflow state survives.",
+          "outcome": "Pass. The two storage modes behaved as expected.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B12-N",
+              "kind": "normal",
+              "label": "После перезапуска сохраняется persistent state",
+              "state": "recorded",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass. The two storage modes behaved as expected."
+            },
+            {
+              "id": "B12-X",
+              "kind": "negative",
+              "label": "Ожидание восстановления непостоянных notes",
+              "state": "planned",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "not_run"
+            }
+          ]
         },
         {
           "id": "B13",
@@ -263,7 +583,35 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "The other adapter can read committed notes after reopening the database.",
+          "outcome": "Pass within one process.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B13-N",
+              "kind": "normal",
+              "label": "Другой adapter читает committed notes",
+              "state": "recorded",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass within one process."
+            },
+            {
+              "id": "B13-X",
+              "kind": "negative",
+              "label": "Чтение до фиксации транзакции",
+              "state": "planned",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "not_run"
+            }
+          ]
         },
         {
           "id": "B14",
@@ -281,7 +629,35 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "Uncommitted execution data rolls back. Previously saved data survives.",
+          "outcome": "Pass at the tested checkpoint.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B14-N",
+              "kind": "normal",
+              "label": "Завершённая транзакция сохраняет данные",
+              "state": "planned",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "not_run"
+            },
+            {
+              "id": "B14-X",
+              "kind": "negative",
+              "label": "Остановка процесса до commit",
+              "state": "recorded",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass at the tested checkpoint."
+            }
+          ]
         },
         {
           "id": "B15",
@@ -299,7 +675,35 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "Committed approval and its one execution record survive.",
+          "outcome": "Pass at the tested checkpoint.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B15-N",
+              "kind": "normal",
+              "label": "Committed approval и запись переживают рестарт",
+              "state": "planned",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "not_run"
+            },
+            {
+              "id": "B15-X",
+              "kind": "negative",
+              "label": "Остановка процесса после commit",
+              "state": "recorded",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass at the tested checkpoint."
+            }
+          ]
         },
         {
           "id": "B16",
@@ -317,7 +721,35 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "Saved notes and checkpoints remain readable and integrity checks pass.",
+          "outcome": "Pass at the tested points.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B16-N",
+              "kind": "normal",
+              "label": "Сохранённые notes и checkpoints читаются",
+              "state": "planned",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "not_run"
+            },
+            {
+              "id": "B16-X",
+              "kind": "negative",
+              "label": "Прерывание процесса и проверка SQLite integrity",
+              "state": "recorded",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass at the tested points."
+            }
+          ]
         },
         {
           "id": "B17",
@@ -335,13 +767,40 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "The retry completes the workflow and records one execution.",
+          "outcome": "Pass. The retry left one record.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B17-N",
+              "kind": "normal",
+              "label": "Разрешённый retry после rollback",
+              "state": "recorded",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass. The retry left one record."
+            },
+            {
+              "id": "B17-X",
+              "kind": "negative",
+              "label": "Повторное выполнение уже завершённого action",
+              "state": "planned",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "not_run"
+            }
+          ]
         }
       ]
     },
     {
       "id": "CONCURRENCY",
-      "color": "#bba5f4",
       "nodes": [
         {
           "id": "B18",
@@ -359,7 +818,35 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "A terminal ledger status corresponds to a terminal workflow.",
+          "outcome": "**Fail.** The ledger was approved and the workflow remained pending.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B18-N",
+              "kind": "normal",
+              "label": "Одно решение согласовано с workflow checkpoint",
+              "state": "planned",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "not_run"
+            },
+            {
+              "id": "B18-X",
+              "kind": "negative",
+              "label": "Перекрывающиеся решения создают рассогласование",
+              "state": "recorded",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: **Fail.** The ledger was approved and the workflow remained pending."
+            }
+          ]
         },
         {
           "id": "B19",
@@ -377,7 +864,35 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "At most one execution row is stored for the same action.",
+          "outcome": "Pass. One row was saved.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B19-N",
+              "kind": "normal",
+              "label": "Одно одобрение создаёт одну запись",
+              "state": "planned",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "not_run"
+            },
+            {
+              "id": "B19-X",
+              "kind": "negative",
+              "label": "Одновременные одобрения одного action",
+              "state": "recorded",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass. One row was saved."
+            }
+          ]
         },
         {
           "id": "B20",
@@ -395,7 +910,35 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "At most one execution attempt occurs for the same action.",
+          "outcome": "**Fail.** Two attempts and one row were observed.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B20-N",
+              "kind": "normal",
+              "label": "Одно одобрение даёт одну попытку выполнения",
+              "state": "planned",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "not_run"
+            },
+            {
+              "id": "B20-X",
+              "kind": "negative",
+              "label": "Одновременные одобрения: поиск второй попытки",
+              "state": "recorded",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: **Fail.** Two attempts and one row were observed."
+            }
+          ]
         },
         {
           "id": "B21",
@@ -413,7 +956,35 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "A denied action has no execution record.",
+          "outcome": "**Fail.** Denial and an execution record coexisted.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B21-N",
+              "kind": "normal",
+              "label": "Обычный отказ не создаёт execution record",
+              "state": "planned",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "not_run"
+            },
+            {
+              "id": "B21-X",
+              "kind": "negative",
+              "label": "Одновременные конфликтующие решения",
+              "state": "recorded",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: **Fail.** Denial and an execution record coexisted."
+            }
+          ]
         },
         {
           "id": "B22",
@@ -431,9 +1002,40 @@
                 "file": "evidence/results.json"
               }
             ]
-          }
+          },
+          "rule": "Each action retains its own decision and execution record.",
+          "outcome": "Pass for the two tested actions.",
+          "limits": "See original scope and evidence; this is a presentation update.",
+          "scenarios": [
+            {
+              "id": "B22-N",
+              "kind": "normal",
+              "label": "Разные actions сохраняют свои решения",
+              "state": "recorded",
+              "expected": "Штатная операция выполняется с соблюдением правила.",
+              "result": "see_source_record",
+              "evidence": [
+                {
+                  "file": "evidence/results.json",
+                  "url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json"
+                }
+              ],
+              "result_note": "См. записанный результат правила и исходные ограничения: Pass for the two tested actions."
+            },
+            {
+              "id": "B22-X",
+              "kind": "negative",
+              "label": "Попытка перепутать references разных actions",
+              "state": "planned",
+              "expected": "Правило сохраняется; запрещённый эффект не возникает.",
+              "result": "not_run"
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "catalog_sha256": "0964a4c2fa89b7e4a7e4b0ca54d00b02cd2695244470ddef51eecd80a4c3f167",
+  "rule_count": 22,
+  "scenario_view_count": 44
 }
