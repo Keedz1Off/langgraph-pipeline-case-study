@@ -1,8 +1,7 @@
-"""Render scenario kinds independently of evidence/outcome. No target execution.
+"""Render a compact English boundary graph; never execute the target project.
 
-Input: docs/graph-scenarios.json. Output: PNG/SVG/Canvas/JSON/ZIP and GRAPH.md.
-Pillow is needed only for PNG generation. --check validates the semantic catalog
-and deterministic text exports without pretending to repeat any experiment.
+Source: docs/graph-scenarios.json. Pillow is needed only when exporting PNG.
+Run with --check to verify deterministic SVG, Canvas, JSON and Markdown exports.
 """
 import argparse
 import hashlib
@@ -16,8 +15,10 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 COLORS = {'normal': '#53d9b0', 'negative': '#ef83ae'}
-STATES = {'recorded': 'ЗАПИСАНО', 'source_review': 'АНАЛИЗ', 'test_source': 'ТЕСТ В КОДЕ', 'planned': 'ПЛАН · НЕ ПРОВЕРЕНО'}
-BG, PANEL, TEXT, MUTED, LINE = '#081321', '#0d1d2e', '#edf4ff', '#a8bbce', '#456079'
+STATES = {'recorded': 'RECORDED', 'source_review': 'SOURCE REVIEW',
+          'test_source': 'TEST SOURCE', 'planned': 'PLANNED'}
+PALETTE = ['#62cdeb', '#ab96ee', '#75c6a1', '#e7b66b', '#e889b1', '#74a6e8']
+BG, TEXT, MUTED, LINE = '#07111f', '#edf4ff', '#9eafc5', '#263b54'
 
 
 def dump(value):
@@ -28,6 +29,11 @@ def uid(value):
     return hashlib.sha256(value.encode()).hexdigest()[:16]
 
 
+def short(value, length=56):
+    value = ' '.join(str(value).split())
+    return value if len(value) <= length else value[:length-1].rstrip() + '…'
+
+
 def validate(data):
     ids = set()
     for group in data['groups']:
@@ -35,18 +41,18 @@ def validate(data):
             assert node['id'] not in ids, node['id']
             ids.add(node['id'])
             assert node['rule'] and node['source_record']
-            kinds = set()
+            kinds = []
             for scenario in node['scenarios']:
                 assert scenario['kind'] in COLORS
                 assert scenario['state'] in STATES
                 assert scenario['label'] and scenario['expected']
-                kinds.add(scenario['kind'])
+                kinds.append(scenario['kind'])
                 if scenario['state'] == 'planned':
                     assert not scenario.get('evidence'), 'Planned scenario cannot claim evidence'
                     assert scenario.get('result', 'not_run') == 'not_run'
                 else:
                     assert scenario.get('evidence'), (node['id'], 'Missing provenance')
-            assert kinds == set(COLORS), (node['id'], kinds)
+            assert sorted(kinds) == sorted(COLORS), (node['id'], kinds)
     return len(ids)
 
 
@@ -56,187 +62,203 @@ def source_link(value):
     return value.get('url', value.get('file', '')) + (('#' + value['pointer']) if value.get('pointer') else '')
 
 
+def layout(data):
+    count = sum(len(g['nodes']) for g in data['groups'])
+    cols = min(4 if count > 12 else 3, max(2, count))
+    width = cols * 900 + 80
+    rows = math.ceil(count / cols)
+    height = 300 + rows * 420 + 100
+    items = []
+    for gi, group in enumerate(data['groups']):
+        for node in group['nodes']:
+            i = len(items)
+            row, col = divmod(i, cols)
+            x = 170 + col * 900 + (40 if row % 2 else 0)
+            y = 410 + row * 420 + round(math.sin(i * 1.7) * 23)
+            items.append((group, node, x, y, PALETTE[gi % len(PALETTE)]))
+    return width, height, items
+
+
 def make_canvas(data):
+    """Use native, movable Canvas nodes; keep the readable picture circular."""
     nodes, edges = [], []
-    def text_node(key, x, y, w, h, text, color=None):
-        item = dict(id=uid(key), type='text', x=x, y=y, width=w, height=h, text=text)
-        if color:
-            item['color'] = color
-        nodes.append(item)
-        return item['id']
-    text_node('legend', 0, -390, 1680, 320,
-              '# ' + data['title'] + '\n\nРаздел → правило → сценарии.\n\n'
-              '🟢 Обычный сценарий: допустимое действие или штатная работа.\n'
-              '🩷 Отрицательный: запрещённый ввод, конфликт, отказ или прерывание.\n'
-              'Цвет — ТИП сценария. Результат и вид подтверждения указаны текстом.\n'
-              'ПЛАН — сценарий предложен, но запуск не подтверждён. ТЕСТ В КОДЕ — наличие теста, не новый запуск.\n'
-              'Карточки можно двигать; линии показывают принадлежность, а не порядок исполнения.')
-    y = 0
-    for group in data['groups']:
-        gy = y
-        for index, node in enumerate(group['nodes']):
-            x = (index % 2) * 1720
-            cy = y + (index // 2) * 740
-            rule = text_node('rule:' + node['id'], x + 20, cy + 180, 510, 420,
-                             '## ' + node['id'] + '\n\n' + node['rule'] + '\n\n**Результат / запись:**\n' + node['outcome'] +
-                             '\n\n[Исходная строка](' + node['url'] + ')')
-            for j, scenario in enumerate(node['scenarios']):
-                kind = scenario['kind']
-                label = 'ОБЫЧНЫЙ' if kind == 'normal' else 'ОТРИЦАТЕЛЬНЫЙ'
-                txt = '## ' + label + '\n**' + STATES[scenario['state']] + '**\n\n' + scenario['label']
-                txt += '\n\n**Ожидаем:** ' + scenario['expected']
-                txt += '\n\n**Результат:** ' + scenario.get('result_note', 'Не запускался; это план проверки.')
-                for evidence in scenario.get('evidence', []):
-                    ref = source_link(evidence)
-                    if ref:
-                        txt += '\n\n[Подтверждающая запись](' + ref + ')'
-                sid = text_node('scenario:' + node['id'] + ':' + kind, x + 650, cy + 70 + j * 340, 900, 310, txt, COLORS[kind])
-                edges.append(dict(id=uid(rule + sid), fromNode=rule, fromSide='right', toNode=sid, toSide='left', toEnd='none', color=COLORS[kind]))
-        rows = math.ceil(len(group['nodes']) / 2)
-        y += rows * 740 + 100
-        nodes.append(dict(id=uid('group:' + group['id']), type='group', x=-30, y=gy-15,
-                          width=3370, height=rows*740+30, label=group['id']))
+    _, _, items = layout(data)
+    nodes.append(dict(id=uid('legend'), type='text', x=0, y=-230, width=1700, height=170,
+        text='# ' + data['title'] + ' / Boundary graph\n\n'
+             'Green: normal · Pink: negative · Color is not pass/fail.\n'
+             'PLANNED: execution unconfirmed. Lines show catalog membership.\n'
+             'Open GRAPH.md for the picture; select a scenario to read its source and result.'))
+    previous = None
+    for group, node, x, y, color in items:
+        y = round(y * 1.6)
+        rid = uid('rule:' + node['id'])
+        nodes.append(dict(id=rid, type='text', x=x-35, y=y-45, width=390, height=150,
+            text='## ' + node['id'] + '\n' + group['id'] + '\n\n' + node['rule'] +
+                 '\n\n[Source](' + node['url'] + ')', color=color))
+        if previous and previous[0] == group['id']:
+            edges.append(dict(id=uid(previous[1]+rid), fromNode=previous[1], toNode=rid,
+                              fromEnd='none', toEnd='none', color=LINE))
+        previous = (group['id'], rid)
+        for s in node['scenarios']:
+            kind = s['kind']
+            sy = y-220 if kind == 'normal' else y+180
+            sid = uid('scenario:' + node['id'] + ':' + kind)
+            txt = '**' + kind.upper() + ' · ' + STATES[s['state']] + '**\n\n' + s['label']
+            txt += '\n\nExpected: ' + s['expected']
+            txt += '\n\nResult: ' + s.get('result_note', 'Not run; proposed scenario.')
+            txt += '\n\nRule outcome: ' + node['outcome']
+            if node.get('limits'):
+                txt += '\n\nLimits: ' + node['limits']
+            for e in s.get('evidence', []):
+                if source_link(e):
+                    txt += '\n\n[Evidence](' + source_link(e) + ')'
+            nodes.append(dict(id=sid, type='text', x=x+430, y=sy, width=390, height=170,
+                              text=txt, color=COLORS[kind]))
+            edges.append(dict(id=uid(rid+sid), fromNode=rid, fromSide='right', toNode=sid,
+                              toSide='left', fromEnd='none', toEnd='none', color=COLORS[kind],
+                              label='PLANNED' if s['state'] == 'planned' else STATES[s['state']]))
     return dict(nodes=nodes, edges=edges)
 
 
 def make_markdown(data):
-    lines = ['# Граф: правила и сценарии', '', '[README](README.md) · [Матрицы](MATRICES.md)' if (ROOT/'MATRICES.md').exists() else '[README](README.md)', '',
-             '🟢 **Обычный** — допустимое действие или штатное поведение. 🩷 **Отрицательный** — попытка нарушить правило, неверный ввод или отказ/прерывание.', '',
-             '**Цвет не показывает успех или баг.** Результат указан отдельно. ПЛАН означает, что выполнение не подтверждено; АНАЛИЗ КОДА — статическую запись; ТЕСТ В КОДЕ — наличие assertions без заявления о свежем запуске.', '',
-             '**Normal (green) / negative (pink) describe scenario kind, not pass/fail.** Planned branches are not executed coverage. Original evidence and CI scope remain unchanged.', '',
-             '[PNG](docs/assets/boundary-matrix-graph.png) · [SVG](docs/assets/boundary-matrix-graph.svg) · [Obsidian Canvas](docs/assets/boundary-matrix-graph.canvas?raw=true) · [ZIP](docs/assets/boundary-matrix-graph.zip?raw=true)', '',
-             '## Obsidian', '', 'Скачай ZIP и распакуй. В Obsidian выбери **Open folder as vault / Открыть папку как хранилище**, затем открой `boundary-matrix-graph.canvas`. Ветки и карточки можно двигать. Изменение расположения не меняет результаты. В Canvas использованы обычные текстовые карточки и связи; плагины не требуются.', '',
-             '## Правила и сценарии', '', '| Раздел / правило | 🟢 Обычный | 🩷 Отрицательный | Записанный результат правила |', '| --- | --- | --- | --- |']
-    clean = lambda s: str(s).replace('|', '&#124;').replace('\n', ' ')
-    for group in data['groups']:
-        for node in group['nodes']:
-            by_kind = {s['kind']: s for s in node['scenarios']}
-            cells = []
-            for kind in COLORS:
-                s = by_kind[kind]
-                cells.append(clean(s['label']) + '<br>**' + STATES[s['state']] + '**')
-            lines.append('| ' + group['id'] + ' / [' + node['id'] + '](#' + node['id'].lower() + ') | ' + ' | '.join(cells) + ' | ' + clean(node['outcome']) + ' |')
-    for group in data['groups']:
-        for node in group['nodes']:
-            lines += ['', '## ' + node['id'], '', '**Правило:** ' + node['rule'], '', '**Записанный результат / статус:** ' + node['outcome'], '', '[Исходная строка](' + node['url'] + ')', '']
-            for s in node['scenarios']:
-                lines += ['### ' + ('🟢 Обычный' if s['kind']=='normal' else '🩷 Отрицательный'), '', s['label'], '', '**Ожидаем:** ' + s['expected'], '', '**Основание:** ' + STATES[s['state']], '', '**Результат:** ' + s.get('result_note','Не запускался; предложенный сценарий.'), '']
-                for e in s.get('evidence', []):
-                    if source_link(e):
-                        lines.append('- [Подтверждающая запись](' + source_link(e) + ')')
-            if node.get('limits'):
-                lines += ['', '**Ограничения:** ' + node['limits']]
-    lines += ['', '## Обновление', '', 'Источником представления служит `docs/graph-scenarios.json`. Исходные матрицы и исторические измерения при перерисовке не меняются.', '', '```sh', 'python scripts/render_boundary_graph.py', 'python scripts/render_boundary_graph.py --check', '```', '']
+    sources = '[Matrices](MATRICES.md)' if (ROOT/'MATRICES.md').exists() else '[Source catalog](docs/graph-scenarios.json)'
+    lines = ['# ' + data['title'] + ' / Boundary graph', '',
+             '![Boundary graph](docs/assets/boundary-matrix-graph.png)', '',
+             'A map of rules and their scenarios. Thin links group related entries; they do not show execution order.', '',
+             '- **Large node:** rule ID; the small label names its section.',
+             '- **Green dot:** normal scenario. **Pink dot:** negative scenario.',
+             '- **Dashed / hollow branch:** planned; execution is unconfirmed.',
+             '- **Color is not pass/fail.** Read the recorded outcome and evidence separately.', '',
+             '[Download ZIP](docs/assets/boundary-matrix-graph.zip?raw=true) · [SVG](docs/assets/boundary-matrix-graph.svg) · [Canvas](docs/assets/boundary-matrix-graph.canvas?raw=true)', '',
+             'Obsidian: unzip, open the folder as a vault, then open `boundary-matrix-graph.canvas`. Nodes are movable.', '',
+             sources + ' · [Source data](docs/graph-scenarios.json) · [README](README.md)', '']
     return '\n'.join(lines)
 
 
 class Scene:
     def __init__(self, width, height, raster):
-        self.svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img"><title>Boundary rules and normal/negative scenarios</title>']
+        self.svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img"><title>Boundary graph: rules and scenarios</title>',
+                    f'<rect width="{width}" height="{height}" fill="{BG}"/>']
         self.image = self.draw = None
+        self.fonts = {}
         if raster:
             from PIL import Image, ImageDraw
-            self.image = Image.new('RGB', (width,height), BG)
+            self.image = Image.new('RGB', (width, height), BG)
             self.draw = ImageDraw.Draw(self.image)
-        self.rect(0,0,width,height,BG)
 
-    def rect(self,x,y,w,h,color,stroke=None):
-        self.svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="{color}"' + (f' stroke="{stroke}"' if stroke else '') + '/>')
-        if self.draw:
-            self.draw.rounded_rectangle((x,y,x+w,y+h),radius=18,fill=color,outline=stroke)
-
-    def line(self,x,y,xx,yy,color,dashed=False):
-        self.svg.append(f'<path d="M{x} {y} L{xx} {yy}" fill="none" stroke="{color}" stroke-width="2"' + (' stroke-dasharray="7 6"' if dashed else '') + '/>')
+    def line(self, x, y, xx, yy, color, dashed=False, width=2):
+        self.svg.append(f'<path d="M{x} {y} L{xx} {yy}" fill="none" stroke="{color}" stroke-width="{width}"' + (' stroke-dasharray="8 8"' if dashed else '') + '/>')
         if self.draw:
             if dashed:
-                for a in range(0,100,6):
-                    t,u=a/100,min(a+3,100)/100
-                    self.draw.line((x+(xx-x)*t,y+(yy-y)*t,x+(xx-x)*u,y+(yy-y)*u),fill=color,width=2)
-            else:self.draw.line((x,y,xx,yy),fill=color,width=2)
+                length = max(1, math.hypot(xx-x, yy-y))
+                for a in range(0, math.ceil(length), 16):
+                    t, u = a/length, min(a+8, length)/length
+                    self.draw.line((x+(xx-x)*t, y+(yy-y)*t, x+(xx-x)*u, y+(yy-y)*u), fill=color, width=width)
+            else:
+                self.draw.line((x, y, xx, yy), fill=color, width=width)
 
-    def circle(self,x,y,r,color,fill=BG):
-        self.svg.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="{color}" stroke-width="3"/>')
-        if self.draw:self.draw.ellipse((x-r,y-r,x+r,y+r),fill=fill,outline=color,width=3)
+    def circle(self, x, y, r, color, fill=BG, width=2):
+        self.svg.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="{color}" stroke-width="{width}"/>')
+        if self.draw:
+            self.draw.ellipse((x-r, y-r, x+r, y+r), fill=fill, outline=color, width=width)
 
-    def text(self,x,y,text,size=22,color=TEXT,bold=False):
+    def text(self, x, y, text, size=22, color=TEXT, bold=False):
         self.svg.append(f'<text x="{x}" y="{y+size}" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="{size}" font-weight="{700 if bold else 400}" fill="{color}">{html.escape(text)}</text>')
         if self.draw:
             from PIL import ImageFont
-            candidates = [Path('C:/Windows/Fonts/segoeuib.ttf' if bold else 'C:/Windows/Fonts/segoeui.ttf'),Path('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf' if bold else '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')]
-            font=next((ImageFont.truetype(str(p),size) for p in candidates if p.exists()),ImageFont.load_default())
-            self.draw.text((x,y),text,font=font,fill=color)
-
-    def wrapped(self,x,y,text,chars,size=21,color=MUTED,max_lines=3):
-        ls=textwrap.wrap(' '.join(str(text).split()),width=chars) or ['']
-        if len(ls)>max_lines:ls=ls[:max_lines];ls[-1]=ls[-1][:-1]+'…'
-        for i,line in enumerate(ls):self.text(x,y+i*(size+7),line,size,color)
+            key = (size, bold)
+            if key not in self.fonts:
+                paths = [Path('C:/Windows/Fonts/segoeuib.ttf' if bold else 'C:/Windows/Fonts/segoeui.ttf'), Path('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf' if bold else '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')]
+                self.fonts[key] = next((ImageFont.truetype(str(p), size) for p in paths if p.exists()), ImageFont.load_default())
+            self.draw.text((x, y), text, font=self.fonts[key], fill=color)
 
 
-def make_picture(data,raster=True):
-    count=sum(len(g['nodes']) for g in data['groups'])
-    cols=2 if count<=6 else 3
-    w,card_w,card_h,gap=cols*1000+80,970,410,30
-    h=250+math.ceil(count/cols)*(card_h+gap)+120
-    scene=Scene(w,h,raster)
-    scene.text(45,28,data['title']+' / Правила и сценарии',38,bold=True)
-    scene.text(45,85,f'{len(data["groups"])} раздела · {count} правил · {count*2} веток представления (не число выполненных тестов)',24)
-    scene.circle(58,149,7,COLORS['normal'],COLORS['normal']);scene.text(80,130,'Обычный сценарий',23)
-    scene.circle(430,149,7,COLORS['negative'],COLORS['negative']);scene.text(450,130,'Отрицательный сценарий',23)
-    scene.text(950,130,'Пунктир = ПЛАН. Результат — отдельная подпись.',23,MUTED)
-    i=0
-    for group in data['groups']:
-        for node in group['nodes']:
-            x=40+(i%cols)*1000;y=220+(i//cols)*(card_h+gap);i+=1
-            scene.rect(x,y,card_w,card_h,PANEL,LINE)
-            scene.text(x+24,y+16,group['id'],19,MUTED)
-            scene.wrapped(x+24,y+52,node['rule'],76,21,TEXT,2)
-            scene.circle(x+56,y+220,22,'#bbccdf')
-            scene.wrapped(x+26,y+259,node['id'],27,20,TEXT,2)
-            scene.wrapped(x+26,y+317,node['outcome'],30,16,MUTED,3)
-            for j,s in enumerate(node['scenarios']):
-                yy=y+165+j*133;c=COLORS[s['kind']]
-                scene.line(x+80,y+220,x+350,yy+12,c,s['state']=='planned')
-                scene.circle(x+350,yy+12,8,c,c if s['state']!='planned' else PANEL)
-                scene.text(x+375,yy-7,STATES[s['state']],17,c,True)
-                scene.wrapped(x+375,yy+23,s['label'],43,21,TEXT,2)
-                scene.wrapped(x+375,yy+78,'Ожидаем: '+s['expected'],53,17,MUTED,1)
-    scene.text(45,h-90,'Зелёный / розовый = тип сценария. Цвет не означает PASS / FAIL. Исторические результаты не запускались заново.',23)
-    scene.text(45,h-52,'Полный текст, источники и ограничения: GRAPH.md · Перемещаемые узлы: Obsidian Canvas.',21,MUTED)
+def make_picture(data, raster=True):
+    w, h, items = layout(data)
+    scene = Scene(w, h, raster)
+    for x in range(40, w, 120):
+        for y in range(230, h-90, 120):
+            scene.circle(x, y, 1, '#0f1c2b', '#0f1c2b', 1)
+    scene.text(65, 38, data['title'].upper() + ' / BOUNDARY GRAPH', 42, bold=True)
+    scene.text(65, 100, f'{len(data["groups"])} sections · {len(items)} rule entries · {len(items)*2} scenario branches', 25, MUTED)
+    legend_x = w-720
+    for kind, dx in [('normal', 0), ('negative', 290)]:
+        c = COLORS[kind]
+        scene.circle(legend_x+dx, 177, 7, c, c)
+        scene.text(legend_x+dx+22, 158, kind.capitalize()+' scenario', 24, MUTED)
+    previous = None
+    for group, node, x, y, color in items:
+        if previous and previous[0] == group['id']:
+            scene.line(previous[1], previous[2], x, y, '#101f32', width=7)
+            scene.line(previous[1], previous[2], x, y, LINE, width=2)
+        previous = (group['id'], x, y)
+    for group, node, x, y, color in items:
+        for s in node['scenarios']:
+            normal = s['kind'] == 'normal'
+            xx, yy = (x+95, y-135) if normal else (x+135, y+145)
+            c, planned = COLORS[s['kind']], s['state']=='planned'
+            scene.svg.append('<g><title>'+html.escape(s['kind'].upper()+' / '+STATES[s['state']]+': '+s['label'])+'</title>')
+            scene.line(x, y, xx, yy, c, planned)
+            scene.circle(xx, yy, 15, '#142434', '#142434')
+            scene.circle(xx, yy, 6, c, BG if planned else c)
+            if planned:
+                scene.text(xx+18, yy-9, 'PLANNED', 15, MUTED)
+            scene.svg.append('</g>')
+        scene.svg.append('<a href="'+html.escape(node['url'], quote=True)+'"><title>'+html.escape(node['rule']+' | '+node['outcome'])+'</title>')
+        scene.circle(x, y, 36, '#17283a', '#17283a')
+        scene.circle(x, y, 27, color, '#0e2031', 3)
+        scene.circle(x, y, 5, '#35566f', '#35566f')
+        scene.text(x+45, y-32, short(node['id'], 32), 29, bold=True)
+        scene.text(x+45, y+10, short(group['id']+' · '+node['rule'], 56), 19, MUTED)
+        scene.svg.append('</a>')
+    scene.text(65, h-87, 'Colors describe scenario kind, not pass/fail. Dashed branches are planned, not confirmed executions.', 23, MUTED)
+    scene.text(65, h-48, 'Recorded outcomes and sources: matrix catalog · Editable layout: Obsidian Canvas.', 21, MUTED)
     scene.svg.append('</svg>')
-    png=None
+    png = None
     if raster:
-        buffer=io.BytesIO();scene.image.save(buffer,format='PNG');png=buffer.getvalue()
-    return '\n'.join(scene.svg)+'\n',png
+        buffer = io.BytesIO()
+        scene.image.save(buffer, format='PNG')
+        png = buffer.getvalue()
+    return '\n'.join(scene.svg)+'\n', png
 
 
 def main():
     global ROOT
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');parser.add_argument('--root',type=Path,default=ROOT,help='Case repository containing docs/graph-scenarios.json');args=parser.parse_args()
-    ROOT=args.root.resolve()
-    if not (ROOT/'docs/graph-scenarios.json').exists():
-        parser.error('Choose a case with --root PATH; no docs/graph-scenarios.json in '+str(ROOT))
-    raw=(ROOT/'docs/graph-scenarios.json').read_bytes()
-    data=json.loads(raw);count=validate(data)
-    canvas=make_canvas(data);svg,png=make_picture(data,not args.check)
-    canonical=json.dumps(data,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')
-    exported={**data,'catalog_sha256':hashlib.sha256(canonical).hexdigest(),'rule_count':count,'scenario_view_count':count*2}
-    outputs={'docs/assets/boundary-matrix-graph.svg':svg,'docs/assets/boundary-matrix-graph.canvas':dump(canvas),'docs/assets/boundary-matrix-graph.json':dump(exported),'GRAPH.md':make_markdown(data)}
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--check', action='store_true')
+    ap.add_argument('--root', type=Path, default=ROOT)
+    args = ap.parse_args()
+    ROOT = args.root.resolve()
+    data = json.loads((ROOT/'docs/graph-scenarios.json').read_text(encoding='utf-8'))
+    count = validate(data)
+    svg, png = make_picture(data, not args.check)
+    canonical = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+    exported = {**data, 'catalog_sha256': hashlib.sha256(canonical).hexdigest(),
+                'rule_count': count, 'scenario_view_count': count*2}
+    outputs = {'docs/assets/boundary-matrix-graph.svg': svg,
+               'docs/assets/boundary-matrix-graph.canvas': dump(make_canvas(data)),
+               'docs/assets/boundary-matrix-graph.json': dump(exported), 'GRAPH.md': make_markdown(data)}
     if args.check:
-        for name,value in outputs.items():
-            assert (ROOT/name).read_text(encoding='utf-8')==value,'Stale '+name
+        for name, value in outputs.items():
+            assert (ROOT/name).read_text(encoding='utf-8') == value, 'Stale '+name
         assert (ROOT/'docs/assets/boundary-matrix-graph.png').is_file()
         with zipfile.ZipFile(ROOT/'docs/assets/boundary-matrix-graph.zip') as archive:
-            assert archive.read('boundary-matrix-graph.canvas').decode()==outputs['docs/assets/boundary-matrix-graph.canvas']
-        print(f'Graph verified: {count} rules; scenario kinds and evidence states separate.')
+            for suffix in ['svg', 'canvas', 'json']:
+                name = 'boundary-matrix-graph.'+suffix
+                assert archive.read(name).decode() == outputs['docs/assets/'+name], 'Stale ZIP '+name
+        print(f'Graph verified: {count} rules; source and outcome states preserved.')
         return
-    for name,value in outputs.items():
-        path=ROOT/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(value,encoding='utf-8',newline='\n')
+    for name, value in outputs.items():
+        (ROOT/name).parent.mkdir(parents=True, exist_ok=True)
+        (ROOT/name).write_text(value, encoding='utf-8', newline='\n')
     (ROOT/'docs/assets/boundary-matrix-graph.png').write_bytes(png)
-    with zipfile.ZipFile(ROOT/'docs/assets/boundary-matrix-graph.zip','w',zipfile.ZIP_DEFLATED) as archive:
-        for suffix in ['png','svg','canvas','json']:
-            name='boundary-matrix-graph.'+suffix;archive.write(ROOT/'docs/assets'/name,name)
-        archive.writestr('Открыть первым.md','# Граф проверок\n\nОткрой эту папку как vault в Obsidian, затем файл boundary-matrix-graph.canvas. Карточки можно двигать.\n\n🟢 обычный сценарий; 🩷 отрицательный. Цвет не означает результат. ПЛАН = выполнение не подтверждено.\n\nПодробности: '+data.get('repository_url','')+'/blob/main/GRAPH.md\n')
-    print(f'Rendered {count} rules with {count*2} scenario branches.')
+    with zipfile.ZipFile(ROOT/'docs/assets/boundary-matrix-graph.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
+        for suffix in ['png', 'svg', 'canvas', 'json']:
+            name = 'boundary-matrix-graph.'+suffix
+            archive.write(ROOT/'docs/assets'/name, name)
+        archive.writestr('README.md', '# '+data['title']+' / Boundary graph\n\nOpen this folder as an Obsidian vault, then open boundary-matrix-graph.canvas. Nodes are movable.\n\nGreen: normal. Pink: negative. Color is not pass/fail. PLANNED: execution unconfirmed.\n\nSources: '+data.get('repository_url', '')+'/blob/main/docs/graph-scenarios.json\n')
+    print(f'Rendered {count} rules / {count*2} scenario branches.')
 
 
-if __name__=='__main__':main()
+if __name__ == '__main__':
+    main()

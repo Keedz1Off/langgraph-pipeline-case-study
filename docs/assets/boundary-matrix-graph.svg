@@ -1,390 +1,1127 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="3080" height="3890" viewBox="0 0 3080 3890" role="img"><title>Boundary rules and normal/negative scenarios</title>
-<rect x="0" y="0" width="3080" height="3890" rx="18" fill="#081321"/>
-<text x="45" y="66" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="38" font-weight="700" fill="#edf4ff">LangGraph integration / Правила и сценарии</text>
-<text x="45" y="109" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="24" font-weight="400" fill="#edf4ff">4 раздела · 22 правил · 44 веток представления (не число выполненных тестов)</text>
-<circle cx="58" cy="149" r="7" fill="#53d9b0" stroke="#53d9b0" stroke-width="3"/>
-<text x="80" y="153" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="23" font-weight="400" fill="#edf4ff">Обычный сценарий</text>
-<circle cx="430" cy="149" r="7" fill="#ef83ae" stroke="#ef83ae" stroke-width="3"/>
-<text x="450" y="153" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="23" font-weight="400" fill="#edf4ff">Отрицательный сценарий</text>
-<text x="950" y="153" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="23" font-weight="400" fill="#a8bbce">Пунктир = ПЛАН. Результат — отдельная подпись.</text>
-<rect x="40" y="220" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="64" y="255" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">ACCESS</text>
-<text x="64" y="293" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Only the owner may read, change, inspect history, or delete the thread.</text>
-<circle cx="96" cy="440" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="66" y="499" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B01</text>
-<text x="66" y="553" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass. The host denied nonowner</text>
-<text x="66" y="576" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">access.</text>
-<path d="M120 440 L390 397" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="390" cy="397" r="8" fill="#0d1d2e" stroke="#53d9b0" stroke-width="3"/>
-<text x="415" y="395" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="415" y="429" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Владелец читает свой thread</text>
-<text x="415" y="480" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M120 440 L390 530" fill="none" stroke="#ef83ae" stroke-width="2"/>
-<circle cx="390" cy="530" r="8" fill="#ef83ae" stroke="#ef83ae" stroke-width="3"/>
-<text x="415" y="528" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ЗАПИСАНО</text>
-<text x="415" y="562" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Другой пользователь обращается к thread</text>
-<text x="415" y="613" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="1040" y="220" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="1064" y="255" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">ACCESS</text>
-<text x="1064" y="293" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">A matching user ID in a different tenant grants no access.</text>
-<circle cx="1096" cy="440" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="1066" y="499" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B02</text>
-<text x="1066" y="553" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass. Tenant scoping held.</text>
-<path d="M1120 440 L1390 397" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="1390" cy="397" r="8" fill="#0d1d2e" stroke="#53d9b0" stroke-width="3"/>
-<text x="1415" y="395" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="1415" y="429" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Доступ в своём tenant</text>
-<text x="1415" y="480" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M1120 440 L1390 530" fill="none" stroke="#ef83ae" stroke-width="2"/>
-<circle cx="1390" cy="530" r="8" fill="#ef83ae" stroke="#ef83ae" stroke-width="3"/>
-<text x="1415" y="528" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ЗАПИСАНО</text>
-<text x="1415" y="562" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Совпавший user ID из другого tenant</text>
-<text x="1415" y="613" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="2040" y="220" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="2064" y="255" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">ACCESS</text>
-<text x="2064" y="293" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">State, history, and deletion stay scoped to the selected thread.</text>
-<circle cx="2096" cy="440" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="2066" y="499" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B03</text>
-<text x="2066" y="553" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass. Threads stayed separate.</text>
-<path d="M2120 440 L2390 397" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="2390" cy="397" r="8" fill="#0d1d2e" stroke="#53d9b0" stroke-width="3"/>
-<text x="2415" y="395" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="2415" y="429" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Операция в выбранном thread</text>
-<text x="2415" y="480" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M2120 440 L2390 530" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="2390" cy="530" r="8" fill="#0d1d2e" stroke="#ef83ae" stroke-width="3"/>
-<text x="2415" y="528" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="2415" y="562" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Обращение к состоянию другого thread</text>
-<text x="2415" y="613" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="40" y="660" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="64" y="695" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">ACCESS</text>
-<text x="64" y="733" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Note reads, searches, and deletes stay scoped to the user.</text>
-<circle cx="96" cy="880" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="66" y="939" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B04</text>
-<text x="66" y="993" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass. The host selected the</text>
-<text x="66" y="1016" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">permitted namespace.</text>
-<path d="M120 880 L390 837" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="390" cy="837" r="8" fill="#0d1d2e" stroke="#53d9b0" stroke-width="3"/>
-<text x="415" y="835" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="415" y="869" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Пользователь читает свои notes</text>
-<text x="415" y="920" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M120 880 L390 970" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="390" cy="970" r="8" fill="#0d1d2e" stroke="#ef83ae" stroke-width="3"/>
-<text x="415" y="968" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="415" y="1002" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Чтение notes другого пользователя</text>
-<text x="415" y="1053" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="1040" y="660" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="1064" y="695" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">ACCESS</text>
-<text x="1064" y="733" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Distinct test namespaces select their own data.</text>
-<circle cx="1096" cy="880" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="1066" y="939" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B05</text>
-<text x="1066" y="993" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass for the three tested</text>
-<text x="1066" y="1016" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">names.</text>
-<path d="M1120 880 L1390 837" fill="none" stroke="#53d9b0" stroke-width="2"/>
-<circle cx="1390" cy="837" r="8" fill="#53d9b0" stroke="#53d9b0" stroke-width="3"/>
-<text x="1415" y="835" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ЗАПИСАНО</text>
-<text x="1415" y="869" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Разные namespace возвращают свои данные</text>
-<text x="1415" y="920" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M1120 880 L1390 970" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="1390" cy="970" r="8" fill="#0d1d2e" stroke="#ef83ae" stroke-width="3"/>
-<text x="1415" y="968" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="1415" y="1002" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Попытка смешать два namespace</text>
-<text x="1415" y="1053" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="2040" y="660" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="2064" y="695" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">ACCESS</text>
-<text x="2064" y="733" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">The same user can access their shared notes across threads.</text>
-<circle cx="2096" cy="880" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="2066" y="939" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B06</text>
-<text x="2066" y="993" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass. Intended sharing worked.</text>
-<path d="M2120 880 L2390 837" fill="none" stroke="#53d9b0" stroke-width="2"/>
-<circle cx="2390" cy="837" r="8" fill="#53d9b0" stroke="#53d9b0" stroke-width="3"/>
-<text x="2415" y="835" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ЗАПИСАНО</text>
-<text x="2415" y="869" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Свои notes доступны из своих разных threads</text>
-<text x="2415" y="920" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M2120 880 L2390 970" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="2390" cy="970" r="8" fill="#0d1d2e" stroke="#ef83ae" stroke-width="3"/>
-<text x="2415" y="968" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="2415" y="1002" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Другой пользователь запрашивает общие notes</text>
-<text x="2415" y="1053" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="40" y="1100" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="64" y="1135" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">APPROVAL</text>
-<text x="64" y="1173" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">The caller must own the action, be allowed to approve, and present the</text>
-<text x="64" y="1201" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">matching action reference.</text>
-<circle cx="96" cy="1320" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="66" y="1379" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B07</text>
-<text x="66" y="1433" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass. The host enforced the</text>
-<text x="66" y="1456" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">three checks.</text>
-<path d="M120 1320 L390 1277" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="390" cy="1277" r="8" fill="#0d1d2e" stroke="#53d9b0" stroke-width="3"/>
-<text x="415" y="1275" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="415" y="1309" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Владелец с правом approval подтверждает</text>
-<text x="415" y="1337" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">свой action</text>
-<text x="415" y="1360" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M120 1320 L390 1410" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="390" cy="1410" r="8" fill="#0d1d2e" stroke="#ef83ae" stroke-width="3"/>
-<text x="415" y="1408" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="415" y="1442" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Неверный владелец, право или action</text>
-<text x="415" y="1470" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">reference</text>
-<text x="415" y="1493" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="1040" y="1100" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="1064" y="1135" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">APPROVAL</text>
-<text x="1064" y="1173" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Invalid input is rejected. Corrected input is accepted.</text>
-<circle cx="1096" cy="1320" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="1066" y="1379" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B08</text>
-<text x="1066" y="1433" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass. The typed schema behaved</text>
-<text x="1066" y="1456" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">as expected.</text>
-<path d="M1120 1320 L1390 1277" fill="none" stroke="#53d9b0" stroke-width="2"/>
-<circle cx="1390" cy="1277" r="8" fill="#53d9b0" stroke="#53d9b0" stroke-width="3"/>
-<text x="1415" y="1275" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ЗАПИСАНО</text>
-<text x="1415" y="1309" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Исправленный ввод соответствует схеме</text>
-<text x="1415" y="1360" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M1120 1320 L1390 1410" fill="none" stroke="#ef83ae" stroke-width="2"/>
-<circle cx="1390" cy="1410" r="8" fill="#ef83ae" stroke="#ef83ae" stroke-width="3"/>
-<text x="1415" y="1408" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ЗАПИСАНО</text>
-<text x="1415" y="1442" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Ввод нарушает typed schema</text>
-<text x="1415" y="1493" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="2040" y="1100" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="2064" y="1135" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">APPROVAL</text>
-<text x="2064" y="1173" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">The ledger has zero execution records while pending and after ordinary</text>
-<text x="2064" y="1201" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">denial.</text>
-<circle cx="2096" cy="1320" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="2066" y="1379" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B09</text>
-<text x="2066" y="1433" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass. Both scenarios had zero</text>
-<text x="2066" y="1456" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">records.</text>
-<path d="M2120 1320 L2390 1277" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="2390" cy="1277" r="8" fill="#0d1d2e" stroke="#53d9b0" stroke-width="3"/>
-<text x="2415" y="1275" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="2415" y="1309" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Одобренное действие выполняется</text>
-<text x="2415" y="1360" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M2120 1320 L2390 1410" fill="none" stroke="#ef83ae" stroke-width="2"/>
-<circle cx="2390" cy="1410" r="8" fill="#ef83ae" stroke="#ef83ae" stroke-width="3"/>
-<text x="2415" y="1408" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ЗАПИСАНО</text>
-<text x="2415" y="1442" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Pending или denied без записи выполнения</text>
-<text x="2415" y="1493" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="40" y="1540" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="64" y="1575" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">APPROVAL</text>
-<text x="64" y="1613" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">A later approval of the same action adds no second execution.</text>
-<circle cx="96" cy="1760" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="66" y="1819" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B10</text>
-<text x="66" y="1873" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass for the sequential check.</text>
-<path d="M120 1760 L390 1717" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="390" cy="1717" r="8" fill="#0d1d2e" stroke="#53d9b0" stroke-width="3"/>
-<text x="415" y="1715" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="415" y="1749" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Первое одобрение выполняется один раз</text>
-<text x="415" y="1800" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M120 1760 L390 1850" fill="none" stroke="#ef83ae" stroke-width="2"/>
-<circle cx="390" cy="1850" r="8" fill="#ef83ae" stroke="#ef83ae" stroke-width="3"/>
-<text x="415" y="1848" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ЗАПИСАНО</text>
-<text x="415" y="1882" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Повторное последовательное одобрение</text>
-<text x="415" y="1933" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="1040" y="1540" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="1064" y="1575" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">PERSISTENCE</text>
-<text x="1064" y="1613" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">A new process can recover checkpoints, notes, and pending decisions.</text>
-<circle cx="1096" cy="1760" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="1066" y="1819" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B11</text>
-<text x="1066" y="1873" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass. Saved state recovered.</text>
-<path d="M1120 1760 L1390 1717" fill="none" stroke="#53d9b0" stroke-width="2"/>
-<circle cx="1390" cy="1717" r="8" fill="#53d9b0" stroke="#53d9b0" stroke-width="3"/>
-<text x="1415" y="1715" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ЗАПИСАНО</text>
-<text x="1415" y="1749" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Чистый перезапуск восстанавливает saved</text>
-<text x="1415" y="1777" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">state</text>
-<text x="1415" y="1800" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M1120 1760 L1390 1850" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="1390" cy="1850" r="8" fill="#0d1d2e" stroke="#ef83ae" stroke-width="3"/>
-<text x="1415" y="1848" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="1415" y="1882" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Прерывание записи перед перезапуском</text>
-<text x="1415" y="1933" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="2040" y="1540" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="2064" y="1575" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">PERSISTENCE</text>
-<text x="2064" y="1613" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">In-memory notes disappear. Persisted workflow state survives.</text>
-<circle cx="2096" cy="1760" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="2066" y="1819" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B12</text>
-<text x="2066" y="1873" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass. The two storage modes</text>
-<text x="2066" y="1896" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">behaved as expected.</text>
-<path d="M2120 1760 L2390 1717" fill="none" stroke="#53d9b0" stroke-width="2"/>
-<circle cx="2390" cy="1717" r="8" fill="#53d9b0" stroke="#53d9b0" stroke-width="3"/>
-<text x="2415" y="1715" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ЗАПИСАНО</text>
-<text x="2415" y="1749" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">После перезапуска сохраняется persistent</text>
-<text x="2415" y="1777" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">state</text>
-<text x="2415" y="1800" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M2120 1760 L2390 1850" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="2390" cy="1850" r="8" fill="#0d1d2e" stroke="#ef83ae" stroke-width="3"/>
-<text x="2415" y="1848" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="2415" y="1882" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Ожидание восстановления непостоянных notes</text>
-<text x="2415" y="1933" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="40" y="1980" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="64" y="2015" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">PERSISTENCE</text>
-<text x="64" y="2053" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">The other adapter can read committed notes after reopening the database.</text>
-<circle cx="96" cy="2200" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="66" y="2259" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B13</text>
-<text x="66" y="2313" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass within one process.</text>
-<path d="M120 2200 L390 2157" fill="none" stroke="#53d9b0" stroke-width="2"/>
-<circle cx="390" cy="2157" r="8" fill="#53d9b0" stroke="#53d9b0" stroke-width="3"/>
-<text x="415" y="2155" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ЗАПИСАНО</text>
-<text x="415" y="2189" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Другой adapter читает committed notes</text>
-<text x="415" y="2240" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M120 2200 L390 2290" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="390" cy="2290" r="8" fill="#0d1d2e" stroke="#ef83ae" stroke-width="3"/>
-<text x="415" y="2288" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="415" y="2322" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Чтение до фиксации транзакции</text>
-<text x="415" y="2373" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="1040" y="1980" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="1064" y="2015" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">PERSISTENCE</text>
-<text x="1064" y="2053" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Uncommitted execution data rolls back. Previously saved data survives.</text>
-<circle cx="1096" cy="2200" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="1066" y="2259" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B14</text>
-<text x="1066" y="2313" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass at the tested checkpoint.</text>
-<path d="M1120 2200 L1390 2157" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="1390" cy="2157" r="8" fill="#0d1d2e" stroke="#53d9b0" stroke-width="3"/>
-<text x="1415" y="2155" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="1415" y="2189" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Завершённая транзакция сохраняет данные</text>
-<text x="1415" y="2240" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M1120 2200 L1390 2290" fill="none" stroke="#ef83ae" stroke-width="2"/>
-<circle cx="1390" cy="2290" r="8" fill="#ef83ae" stroke="#ef83ae" stroke-width="3"/>
-<text x="1415" y="2288" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ЗАПИСАНО</text>
-<text x="1415" y="2322" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Остановка процесса до commit</text>
-<text x="1415" y="2373" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="2040" y="1980" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="2064" y="2015" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">PERSISTENCE</text>
-<text x="2064" y="2053" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Committed approval and its one execution record survive.</text>
-<circle cx="2096" cy="2200" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="2066" y="2259" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B15</text>
-<text x="2066" y="2313" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass at the tested checkpoint.</text>
-<path d="M2120 2200 L2390 2157" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="2390" cy="2157" r="8" fill="#0d1d2e" stroke="#53d9b0" stroke-width="3"/>
-<text x="2415" y="2155" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="2415" y="2189" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Committed approval и запись переживают</text>
-<text x="2415" y="2217" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">рестарт</text>
-<text x="2415" y="2240" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M2120 2200 L2390 2290" fill="none" stroke="#ef83ae" stroke-width="2"/>
-<circle cx="2390" cy="2290" r="8" fill="#ef83ae" stroke="#ef83ae" stroke-width="3"/>
-<text x="2415" y="2288" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ЗАПИСАНО</text>
-<text x="2415" y="2322" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Остановка процесса после commit</text>
-<text x="2415" y="2373" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="40" y="2420" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="64" y="2455" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">PERSISTENCE</text>
-<text x="64" y="2493" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Saved notes and checkpoints remain readable and integrity checks pass.</text>
-<circle cx="96" cy="2640" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="66" y="2699" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B16</text>
-<text x="66" y="2753" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass at the tested points.</text>
-<path d="M120 2640 L390 2597" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="390" cy="2597" r="8" fill="#0d1d2e" stroke="#53d9b0" stroke-width="3"/>
-<text x="415" y="2595" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="415" y="2629" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Сохранённые notes и checkpoints читаются</text>
-<text x="415" y="2680" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M120 2640 L390 2730" fill="none" stroke="#ef83ae" stroke-width="2"/>
-<circle cx="390" cy="2730" r="8" fill="#ef83ae" stroke="#ef83ae" stroke-width="3"/>
-<text x="415" y="2728" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ЗАПИСАНО</text>
-<text x="415" y="2762" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Прерывание процесса и проверка SQLite</text>
-<text x="415" y="2790" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">integrity</text>
-<text x="415" y="2813" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="1040" y="2420" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="1064" y="2455" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">PERSISTENCE</text>
-<text x="1064" y="2493" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">The retry completes the workflow and records one execution.</text>
-<circle cx="1096" cy="2640" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="1066" y="2699" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B17</text>
-<text x="1066" y="2753" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass. The retry left one</text>
-<text x="1066" y="2776" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">record.</text>
-<path d="M1120 2640 L1390 2597" fill="none" stroke="#53d9b0" stroke-width="2"/>
-<circle cx="1390" cy="2597" r="8" fill="#53d9b0" stroke="#53d9b0" stroke-width="3"/>
-<text x="1415" y="2595" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ЗАПИСАНО</text>
-<text x="1415" y="2629" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Разрешённый retry после rollback</text>
-<text x="1415" y="2680" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M1120 2640 L1390 2730" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="1390" cy="2730" r="8" fill="#0d1d2e" stroke="#ef83ae" stroke-width="3"/>
-<text x="1415" y="2728" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="1415" y="2762" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Повторное выполнение уже завершённого</text>
-<text x="1415" y="2790" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">action</text>
-<text x="1415" y="2813" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="2040" y="2420" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="2064" y="2455" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">CONCURRENCY</text>
-<text x="2064" y="2493" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">A terminal ledger status corresponds to a terminal workflow.</text>
-<circle cx="2096" cy="2640" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="2066" y="2699" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B18</text>
-<text x="2066" y="2753" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">**Fail.** The ledger was</text>
-<text x="2066" y="2776" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">approved and the workflow</text>
-<text x="2066" y="2799" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">remained pending.</text>
-<path d="M2120 2640 L2390 2597" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="2390" cy="2597" r="8" fill="#0d1d2e" stroke="#53d9b0" stroke-width="3"/>
-<text x="2415" y="2595" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="2415" y="2629" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Одно решение согласовано с workflow</text>
-<text x="2415" y="2657" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">checkpoint</text>
-<text x="2415" y="2680" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M2120 2640 L2390 2730" fill="none" stroke="#ef83ae" stroke-width="2"/>
-<circle cx="2390" cy="2730" r="8" fill="#ef83ae" stroke="#ef83ae" stroke-width="3"/>
-<text x="2415" y="2728" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ЗАПИСАНО</text>
-<text x="2415" y="2762" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Перекрывающиеся решения создают</text>
-<text x="2415" y="2790" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">рассогласование</text>
-<text x="2415" y="2813" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="40" y="2860" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="64" y="2895" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">CONCURRENCY</text>
-<text x="64" y="2933" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">At most one execution row is stored for the same action.</text>
-<circle cx="96" cy="3080" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="66" y="3139" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B19</text>
-<text x="66" y="3193" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass. One row was saved.</text>
-<path d="M120 3080 L390 3037" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="390" cy="3037" r="8" fill="#0d1d2e" stroke="#53d9b0" stroke-width="3"/>
-<text x="415" y="3035" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="415" y="3069" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Одно одобрение создаёт одну запись</text>
-<text x="415" y="3120" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M120 3080 L390 3170" fill="none" stroke="#ef83ae" stroke-width="2"/>
-<circle cx="390" cy="3170" r="8" fill="#ef83ae" stroke="#ef83ae" stroke-width="3"/>
-<text x="415" y="3168" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ЗАПИСАНО</text>
-<text x="415" y="3202" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Одновременные одобрения одного action</text>
-<text x="415" y="3253" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="1040" y="2860" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="1064" y="2895" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">CONCURRENCY</text>
-<text x="1064" y="2933" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">At most one execution attempt occurs for the same action.</text>
-<circle cx="1096" cy="3080" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="1066" y="3139" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B20</text>
-<text x="1066" y="3193" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">**Fail.** Two attempts and one</text>
-<text x="1066" y="3216" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">row were observed.</text>
-<path d="M1120 3080 L1390 3037" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="1390" cy="3037" r="8" fill="#0d1d2e" stroke="#53d9b0" stroke-width="3"/>
-<text x="1415" y="3035" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="1415" y="3069" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Одно одобрение даёт одну попытку выполнения</text>
-<text x="1415" y="3120" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M1120 3080 L1390 3170" fill="none" stroke="#ef83ae" stroke-width="2"/>
-<circle cx="1390" cy="3170" r="8" fill="#ef83ae" stroke="#ef83ae" stroke-width="3"/>
-<text x="1415" y="3168" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ЗАПИСАНО</text>
-<text x="1415" y="3202" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Одновременные одобрения: поиск второй</text>
-<text x="1415" y="3230" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">попытки</text>
-<text x="1415" y="3253" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="2040" y="2860" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="2064" y="2895" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">CONCURRENCY</text>
-<text x="2064" y="2933" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">A denied action has no execution record.</text>
-<circle cx="2096" cy="3080" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="2066" y="3139" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B21</text>
-<text x="2066" y="3193" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">**Fail.** Denial and an</text>
-<text x="2066" y="3216" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">execution record coexisted.</text>
-<path d="M2120 3080 L2390 3037" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="2390" cy="3037" r="8" fill="#0d1d2e" stroke="#53d9b0" stroke-width="3"/>
-<text x="2415" y="3035" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="2415" y="3069" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Обычный отказ не создаёт execution record</text>
-<text x="2415" y="3120" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M2120 3080 L2390 3170" fill="none" stroke="#ef83ae" stroke-width="2"/>
-<circle cx="2390" cy="3170" r="8" fill="#ef83ae" stroke="#ef83ae" stroke-width="3"/>
-<text x="2415" y="3168" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ЗАПИСАНО</text>
-<text x="2415" y="3202" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Одновременные конфликтующие решения</text>
-<text x="2415" y="3253" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<rect x="40" y="3300" width="970" height="410" rx="18" fill="#0d1d2e" stroke="#456079"/>
-<text x="64" y="3335" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#a8bbce">CONCURRENCY</text>
-<text x="64" y="3373" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Each action retains its own decision and execution record.</text>
-<circle cx="96" cy="3520" r="22" fill="#081321" stroke="#bbccdf" stroke-width="3"/>
-<text x="66" y="3579" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="20" font-weight="400" fill="#edf4ff">B22</text>
-<text x="66" y="3633" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">Pass for the two tested</text>
-<text x="66" y="3656" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#a8bbce">actions.</text>
-<path d="M120 3520 L390 3477" fill="none" stroke="#53d9b0" stroke-width="2"/>
-<circle cx="390" cy="3477" r="8" fill="#53d9b0" stroke="#53d9b0" stroke-width="3"/>
-<text x="415" y="3475" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#53d9b0">ЗАПИСАНО</text>
-<text x="415" y="3509" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Разные actions сохраняют свои решения</text>
-<text x="415" y="3560" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Штатная операция выполняется с соблюдение…</text>
-<path d="M120 3520 L390 3610" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="7 6"/>
-<circle cx="390" cy="3610" r="8" fill="#0d1d2e" stroke="#ef83ae" stroke-width="3"/>
-<text x="415" y="3608" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#ef83ae">ПЛАН · НЕ ПРОВЕРЕНО</text>
-<text x="415" y="3642" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">Попытка перепутать references разных</text>
-<text x="415" y="3670" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#edf4ff">actions</text>
-<text x="415" y="3693" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#a8bbce">Ожидаем: Правило сохраняется; запрещённый эффект н…</text>
-<text x="45" y="3823" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="23" font-weight="400" fill="#edf4ff">Зелёный / розовый = тип сценария. Цвет не означает PASS / FAIL. Исторические результаты не запускались заново.</text>
-<text x="45" y="3859" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#a8bbce">Полный текст, источники и ограничения: GRAPH.md · Перемещаемые узлы: Obsidian Canvas.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="3680" height="2920" viewBox="0 0 3680 2920" role="img"><title>Boundary graph: rules and scenarios</title>
+<rect width="3680" height="2920" fill="#07111f"/>
+<circle cx="40" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="40" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="160" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="280" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="400" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="520" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="640" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="760" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="880" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1000" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1120" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1240" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1360" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1480" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1600" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1720" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1840" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="1960" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2080" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2200" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2320" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2440" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2560" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2680" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2800" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="2920" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3040" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3160" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3280" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3400" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3520" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="230" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="350" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="470" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="590" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="710" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="830" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="950" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="1070" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="1190" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="1310" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="1430" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="1550" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="1670" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="1790" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="1910" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="2030" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="2150" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="2270" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="2390" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="2510" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="2630" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<circle cx="3640" cy="2750" r="1" fill="#0f1c2b" stroke="#0f1c2b" stroke-width="1"/>
+<text x="65" y="80" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="42" font-weight="700" fill="#edf4ff">LANGGRAPH INTEGRATION / BOUNDARY GRAPH</text>
+<text x="65" y="125" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="25" font-weight="400" fill="#9eafc5">4 sections · 22 rule entries · 44 scenario branches</text>
+<circle cx="2960" cy="177" r="7" fill="#53d9b0" stroke="#53d9b0" stroke-width="2"/>
+<text x="2982" y="182" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="24" font-weight="400" fill="#9eafc5">Normal scenario</text>
+<circle cx="3250" cy="177" r="7" fill="#ef83ae" stroke="#ef83ae" stroke-width="2"/>
+<text x="3272" y="182" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="24" font-weight="400" fill="#9eafc5">Negative scenario</text>
+<path d="M170 410 L1070 433" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M170 410 L1070 433" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M1070 433 L1970 404" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M1070 433 L1970 404" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M1970 404 L2870 389" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M1970 404 L2870 389" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M2870 389 L210 841" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M2870 389 L210 841" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M210 841 L1110 848" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M210 841 L1110 848" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M2010 814 L2910 816" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M2010 814 L2910 816" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M2910 816 L170 1270" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M2910 816 L170 1270" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M170 1270 L1070 1259" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M170 1270 L1070 1259" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M1970 1228 L2870 1247" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M1970 1228 L2870 1247" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M2870 1247 L210 1693" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M2870 1247 L210 1693" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M210 1693 L1110 1668" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M210 1693 L1110 1668" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M1110 1668 L2010 1648" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M1110 1668 L2010 1648" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M2010 1648 L2910 1678" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M2010 1648 L2910 1678" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M2910 1678 L170 2110" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M2910 1678 L170 2110" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M1070 2077 L1970 2073" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M1070 2077 L1970 2073" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M1970 2073 L2870 2108" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M1970 2073 L2870 2108" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M2870 2108 L210 2522" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M2870 2108 L210 2522" fill="none" stroke="#263b54" stroke-width="2"/>
+<path d="M210 2522 L1110 2489" fill="none" stroke="#101f32" stroke-width="7"/>
+<path d="M210 2522 L1110 2489" fill="none" stroke="#263b54" stroke-width="2"/>
+<g><title>NORMAL / PLANNED: Owner reads their thread</title>
+<path d="M170 410 L265 275" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="265" cy="275" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="265" cy="275" r="6" fill="#07111f" stroke="#53d9b0" stroke-width="2"/>
+<text x="283" y="281" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<g><title>NEGATIVE / RECORDED: Another user accesses the thread</title>
+<path d="M170 410 L305 555" fill="none" stroke="#ef83ae" stroke-width="2"/>
+<circle cx="305" cy="555" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="305" cy="555" r="6" fill="#ef83ae" stroke="#ef83ae" stroke-width="2"/>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>Only the owner may read, change, inspect history, or delete the thread. | Pass. The host denied nonowner access.</title>
+<circle cx="170" cy="410" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="170" cy="410" r="27" fill="#0e2031" stroke="#62cdeb" stroke-width="3"/>
+<circle cx="170" cy="410" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="215" y="407" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B01</text>
+<text x="215" y="439" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">ACCESS · Only the owner may read, change, inspect histo…</text>
+</a>
+<g><title>NORMAL / PLANNED: Access within the user&#x27;s tenant</title>
+<path d="M1070 433 L1165 298" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="1165" cy="298" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="1165" cy="298" r="6" fill="#07111f" stroke="#53d9b0" stroke-width="2"/>
+<text x="1183" y="304" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<g><title>NEGATIVE / RECORDED: Matching user ID from another tenant</title>
+<path d="M1070 433 L1205 578" fill="none" stroke="#ef83ae" stroke-width="2"/>
+<circle cx="1205" cy="578" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="1205" cy="578" r="6" fill="#ef83ae" stroke="#ef83ae" stroke-width="2"/>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>A matching user ID in a different tenant grants no access. | Pass. Tenant scoping held.</title>
+<circle cx="1070" cy="433" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="1070" cy="433" r="27" fill="#0e2031" stroke="#62cdeb" stroke-width="3"/>
+<circle cx="1070" cy="433" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="1115" y="430" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B02</text>
+<text x="1115" y="462" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">ACCESS · A matching user ID in a different tenant grant…</text>
+</a>
+<g><title>NORMAL / PLANNED: Operation in the selected thread</title>
+<path d="M1970 404 L2065 269" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="2065" cy="269" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="2065" cy="269" r="6" fill="#07111f" stroke="#53d9b0" stroke-width="2"/>
+<text x="2083" y="275" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<g><title>NEGATIVE / PLANNED: Access to another thread&#x27;s state</title>
+<path d="M1970 404 L2105 549" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="2105" cy="549" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="2105" cy="549" r="6" fill="#07111f" stroke="#ef83ae" stroke-width="2"/>
+<text x="2123" y="555" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>State, history, and deletion stay scoped to the selected thread. | Pass. Threads stayed separate.</title>
+<circle cx="1970" cy="404" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="1970" cy="404" r="27" fill="#0e2031" stroke="#62cdeb" stroke-width="3"/>
+<circle cx="1970" cy="404" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="2015" y="401" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B03</text>
+<text x="2015" y="433" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">ACCESS · State, history, and deletion stay scoped to th…</text>
+</a>
+<g><title>NORMAL / PLANNED: User reads their own notes</title>
+<path d="M2870 389 L2965 254" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="2965" cy="254" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="2965" cy="254" r="6" fill="#07111f" stroke="#53d9b0" stroke-width="2"/>
+<text x="2983" y="260" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<g><title>NEGATIVE / PLANNED: Read another user&#x27;s notes</title>
+<path d="M2870 389 L3005 534" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="3005" cy="534" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="3005" cy="534" r="6" fill="#07111f" stroke="#ef83ae" stroke-width="2"/>
+<text x="3023" y="540" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>Note reads, searches, and deletes stay scoped to the user. | Pass. The host selected the permitted namespace.</title>
+<circle cx="2870" cy="389" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="2870" cy="389" r="27" fill="#0e2031" stroke="#62cdeb" stroke-width="3"/>
+<circle cx="2870" cy="389" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="2915" y="386" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B04</text>
+<text x="2915" y="418" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">ACCESS · Note reads, searches, and deletes stay scoped…</text>
+</a>
+<g><title>NORMAL / RECORDED: Each namespace returns its own data</title>
+<path d="M210 841 L305 706" fill="none" stroke="#53d9b0" stroke-width="2"/>
+<circle cx="305" cy="706" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="305" cy="706" r="6" fill="#53d9b0" stroke="#53d9b0" stroke-width="2"/>
+</g>
+<g><title>NEGATIVE / PLANNED: Attempt to mix two namespaces</title>
+<path d="M210 841 L345 986" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="345" cy="986" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="345" cy="986" r="6" fill="#07111f" stroke="#ef83ae" stroke-width="2"/>
+<text x="363" y="992" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>Distinct test namespaces select their own data. | Pass for the three tested names.</title>
+<circle cx="210" cy="841" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="210" cy="841" r="27" fill="#0e2031" stroke="#62cdeb" stroke-width="3"/>
+<circle cx="210" cy="841" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="255" y="838" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B05</text>
+<text x="255" y="870" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">ACCESS · Distinct test namespaces select their own data.</text>
+</a>
+<g><title>NORMAL / RECORDED: Own notes shared across own threads</title>
+<path d="M1110 848 L1205 713" fill="none" stroke="#53d9b0" stroke-width="2"/>
+<circle cx="1205" cy="713" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="1205" cy="713" r="6" fill="#53d9b0" stroke="#53d9b0" stroke-width="2"/>
+</g>
+<g><title>NEGATIVE / PLANNED: Another user requests shared notes</title>
+<path d="M1110 848 L1245 993" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="1245" cy="993" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="1245" cy="993" r="6" fill="#07111f" stroke="#ef83ae" stroke-width="2"/>
+<text x="1263" y="999" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>The same user can access their shared notes across threads. | Pass. Intended sharing worked.</title>
+<circle cx="1110" cy="848" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="1110" cy="848" r="27" fill="#0e2031" stroke="#62cdeb" stroke-width="3"/>
+<circle cx="1110" cy="848" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="1155" y="845" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B06</text>
+<text x="1155" y="877" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">ACCESS · The same user can access their shared notes ac…</text>
+</a>
+<g><title>NORMAL / PLANNED: Authorized owner approves their action</title>
+<path d="M2010 814 L2105 679" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="2105" cy="679" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="2105" cy="679" r="6" fill="#07111f" stroke="#53d9b0" stroke-width="2"/>
+<text x="2123" y="685" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<g><title>NEGATIVE / PLANNED: Wrong owner, permission or action reference</title>
+<path d="M2010 814 L2145 959" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="2145" cy="959" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="2145" cy="959" r="6" fill="#07111f" stroke="#ef83ae" stroke-width="2"/>
+<text x="2163" y="965" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>The caller must own the action, be allowed to approve, and present the matching action reference. | Pass. The host enforced the three checks.</title>
+<circle cx="2010" cy="814" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="2010" cy="814" r="27" fill="#0e2031" stroke="#ab96ee" stroke-width="3"/>
+<circle cx="2010" cy="814" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="2055" y="811" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B07</text>
+<text x="2055" y="843" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">APPROVAL · The caller must own the action, be allowed t…</text>
+</a>
+<g><title>NORMAL / RECORDED: Corrected input matches the schema</title>
+<path d="M2910 816 L3005 681" fill="none" stroke="#53d9b0" stroke-width="2"/>
+<circle cx="3005" cy="681" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="3005" cy="681" r="6" fill="#53d9b0" stroke="#53d9b0" stroke-width="2"/>
+</g>
+<g><title>NEGATIVE / RECORDED: Input violates the typed schema</title>
+<path d="M2910 816 L3045 961" fill="none" stroke="#ef83ae" stroke-width="2"/>
+<circle cx="3045" cy="961" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="3045" cy="961" r="6" fill="#ef83ae" stroke="#ef83ae" stroke-width="2"/>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>Invalid input is rejected. Corrected input is accepted. | Pass. The typed schema behaved as expected.</title>
+<circle cx="2910" cy="816" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="2910" cy="816" r="27" fill="#0e2031" stroke="#ab96ee" stroke-width="3"/>
+<circle cx="2910" cy="816" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="2955" y="813" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B08</text>
+<text x="2955" y="845" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">APPROVAL · Invalid input is rejected. Corrected input i…</text>
+</a>
+<g><title>NORMAL / PLANNED: Approved action executes</title>
+<path d="M170 1270 L265 1135" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="265" cy="1135" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="265" cy="1135" r="6" fill="#07111f" stroke="#53d9b0" stroke-width="2"/>
+<text x="283" y="1141" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<g><title>NEGATIVE / RECORDED: Pending or denied action has no execution record</title>
+<path d="M170 1270 L305 1415" fill="none" stroke="#ef83ae" stroke-width="2"/>
+<circle cx="305" cy="1415" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="305" cy="1415" r="6" fill="#ef83ae" stroke="#ef83ae" stroke-width="2"/>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>The ledger has zero execution records while pending and after ordinary denial. | Pass. Both scenarios had zero records.</title>
+<circle cx="170" cy="1270" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="170" cy="1270" r="27" fill="#0e2031" stroke="#ab96ee" stroke-width="3"/>
+<circle cx="170" cy="1270" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="215" y="1267" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B09</text>
+<text x="215" y="1299" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">APPROVAL · The ledger has zero execution records while…</text>
+</a>
+<g><title>NORMAL / PLANNED: First approval executes once</title>
+<path d="M1070 1259 L1165 1124" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="1165" cy="1124" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="1165" cy="1124" r="6" fill="#07111f" stroke="#53d9b0" stroke-width="2"/>
+<text x="1183" y="1130" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<g><title>NEGATIVE / RECORDED: Repeated sequential approval</title>
+<path d="M1070 1259 L1205 1404" fill="none" stroke="#ef83ae" stroke-width="2"/>
+<circle cx="1205" cy="1404" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="1205" cy="1404" r="6" fill="#ef83ae" stroke="#ef83ae" stroke-width="2"/>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>A later approval of the same action adds no second execution. | Pass for the sequential check.</title>
+<circle cx="1070" cy="1259" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="1070" cy="1259" r="27" fill="#0e2031" stroke="#ab96ee" stroke-width="3"/>
+<circle cx="1070" cy="1259" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="1115" y="1256" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B10</text>
+<text x="1115" y="1288" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">APPROVAL · A later approval of the same action adds no…</text>
+</a>
+<g><title>NORMAL / RECORDED: Clean restart restores saved state</title>
+<path d="M1970 1228 L2065 1093" fill="none" stroke="#53d9b0" stroke-width="2"/>
+<circle cx="2065" cy="1093" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="2065" cy="1093" r="6" fill="#53d9b0" stroke="#53d9b0" stroke-width="2"/>
+</g>
+<g><title>NEGATIVE / PLANNED: Interrupted write before restart</title>
+<path d="M1970 1228 L2105 1373" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="2105" cy="1373" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="2105" cy="1373" r="6" fill="#07111f" stroke="#ef83ae" stroke-width="2"/>
+<text x="2123" y="1379" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>A new process can recover checkpoints, notes, and pending decisions. | Pass. Saved state recovered.</title>
+<circle cx="1970" cy="1228" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="1970" cy="1228" r="27" fill="#0e2031" stroke="#75c6a1" stroke-width="3"/>
+<circle cx="1970" cy="1228" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="2015" y="1225" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B11</text>
+<text x="2015" y="1257" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">PERSISTENCE · A new process can recover checkpoints, no…</text>
+</a>
+<g><title>NORMAL / RECORDED: Persistent state survives restart</title>
+<path d="M2870 1247 L2965 1112" fill="none" stroke="#53d9b0" stroke-width="2"/>
+<circle cx="2965" cy="1112" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="2965" cy="1112" r="6" fill="#53d9b0" stroke="#53d9b0" stroke-width="2"/>
+</g>
+<g><title>NEGATIVE / PLANNED: Attempt to restore nonpersistent notes</title>
+<path d="M2870 1247 L3005 1392" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="3005" cy="1392" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="3005" cy="1392" r="6" fill="#07111f" stroke="#ef83ae" stroke-width="2"/>
+<text x="3023" y="1398" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>In-memory notes disappear. Persisted workflow state survives. | Pass. The two storage modes behaved as expected.</title>
+<circle cx="2870" cy="1247" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="2870" cy="1247" r="27" fill="#0e2031" stroke="#75c6a1" stroke-width="3"/>
+<circle cx="2870" cy="1247" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="2915" y="1244" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B12</text>
+<text x="2915" y="1276" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">PERSISTENCE · In-memory notes disappear. Persisted work…</text>
+</a>
+<g><title>NORMAL / RECORDED: Another adapter reads committed notes</title>
+<path d="M210 1693 L305 1558" fill="none" stroke="#53d9b0" stroke-width="2"/>
+<circle cx="305" cy="1558" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="305" cy="1558" r="6" fill="#53d9b0" stroke="#53d9b0" stroke-width="2"/>
+</g>
+<g><title>NEGATIVE / PLANNED: Read before transaction commit</title>
+<path d="M210 1693 L345 1838" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="345" cy="1838" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="345" cy="1838" r="6" fill="#07111f" stroke="#ef83ae" stroke-width="2"/>
+<text x="363" y="1844" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>The other adapter can read committed notes after reopening the database. | Pass within one process.</title>
+<circle cx="210" cy="1693" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="210" cy="1693" r="27" fill="#0e2031" stroke="#75c6a1" stroke-width="3"/>
+<circle cx="210" cy="1693" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="255" y="1690" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B13</text>
+<text x="255" y="1722" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">PERSISTENCE · The other adapter can read committed note…</text>
+</a>
+<g><title>NORMAL / PLANNED: Committed transaction preserves data</title>
+<path d="M1110 1668 L1205 1533" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="1205" cy="1533" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="1205" cy="1533" r="6" fill="#07111f" stroke="#53d9b0" stroke-width="2"/>
+<text x="1223" y="1539" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<g><title>NEGATIVE / RECORDED: Process stops before commit</title>
+<path d="M1110 1668 L1245 1813" fill="none" stroke="#ef83ae" stroke-width="2"/>
+<circle cx="1245" cy="1813" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="1245" cy="1813" r="6" fill="#ef83ae" stroke="#ef83ae" stroke-width="2"/>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>Uncommitted execution data rolls back. Previously saved data survives. | Pass at the tested checkpoint.</title>
+<circle cx="1110" cy="1668" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="1110" cy="1668" r="27" fill="#0e2031" stroke="#75c6a1" stroke-width="3"/>
+<circle cx="1110" cy="1668" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="1155" y="1665" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B14</text>
+<text x="1155" y="1697" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">PERSISTENCE · Uncommitted execution data rolls back. Pr…</text>
+</a>
+<g><title>NORMAL / PLANNED: Committed approval and record survive restart</title>
+<path d="M2010 1648 L2105 1513" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="2105" cy="1513" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="2105" cy="1513" r="6" fill="#07111f" stroke="#53d9b0" stroke-width="2"/>
+<text x="2123" y="1519" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<g><title>NEGATIVE / RECORDED: Process stops after commit</title>
+<path d="M2010 1648 L2145 1793" fill="none" stroke="#ef83ae" stroke-width="2"/>
+<circle cx="2145" cy="1793" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="2145" cy="1793" r="6" fill="#ef83ae" stroke="#ef83ae" stroke-width="2"/>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>Committed approval and its one execution record survive. | Pass at the tested checkpoint.</title>
+<circle cx="2010" cy="1648" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="2010" cy="1648" r="27" fill="#0e2031" stroke="#75c6a1" stroke-width="3"/>
+<circle cx="2010" cy="1648" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="2055" y="1645" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B15</text>
+<text x="2055" y="1677" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">PERSISTENCE · Committed approval and its one execution…</text>
+</a>
+<g><title>NORMAL / PLANNED: Saved notes and checkpoints remain readable</title>
+<path d="M2910 1678 L3005 1543" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="3005" cy="1543" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="3005" cy="1543" r="6" fill="#07111f" stroke="#53d9b0" stroke-width="2"/>
+<text x="3023" y="1549" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<g><title>NEGATIVE / RECORDED: Process interruption and SQLite integrity check</title>
+<path d="M2910 1678 L3045 1823" fill="none" stroke="#ef83ae" stroke-width="2"/>
+<circle cx="3045" cy="1823" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="3045" cy="1823" r="6" fill="#ef83ae" stroke="#ef83ae" stroke-width="2"/>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>Saved notes and checkpoints remain readable and integrity checks pass. | Pass at the tested points.</title>
+<circle cx="2910" cy="1678" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="2910" cy="1678" r="27" fill="#0e2031" stroke="#75c6a1" stroke-width="3"/>
+<circle cx="2910" cy="1678" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="2955" y="1675" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B16</text>
+<text x="2955" y="1707" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">PERSISTENCE · Saved notes and checkpoints remain readab…</text>
+</a>
+<g><title>NORMAL / RECORDED: Allowed retry after rollback</title>
+<path d="M170 2110 L265 1975" fill="none" stroke="#53d9b0" stroke-width="2"/>
+<circle cx="265" cy="1975" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="265" cy="1975" r="6" fill="#53d9b0" stroke="#53d9b0" stroke-width="2"/>
+</g>
+<g><title>NEGATIVE / PLANNED: Repeat execution of a completed action</title>
+<path d="M170 2110 L305 2255" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="305" cy="2255" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="305" cy="2255" r="6" fill="#07111f" stroke="#ef83ae" stroke-width="2"/>
+<text x="323" y="2261" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>The retry completes the workflow and records one execution. | Pass. The retry left one record.</title>
+<circle cx="170" cy="2110" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="170" cy="2110" r="27" fill="#0e2031" stroke="#75c6a1" stroke-width="3"/>
+<circle cx="170" cy="2110" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="215" y="2107" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B17</text>
+<text x="215" y="2139" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">PERSISTENCE · The retry completes the workflow and reco…</text>
+</a>
+<g><title>NORMAL / PLANNED: Single decision agrees with workflow checkpoint</title>
+<path d="M1070 2077 L1165 1942" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="1165" cy="1942" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="1165" cy="1942" r="6" fill="#07111f" stroke="#53d9b0" stroke-width="2"/>
+<text x="1183" y="1948" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<g><title>NEGATIVE / RECORDED: Overlapping decisions create inconsistent state</title>
+<path d="M1070 2077 L1205 2222" fill="none" stroke="#ef83ae" stroke-width="2"/>
+<circle cx="1205" cy="2222" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="1205" cy="2222" r="6" fill="#ef83ae" stroke="#ef83ae" stroke-width="2"/>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>A terminal ledger status corresponds to a terminal workflow. | **Fail.** The ledger was approved and the workflow remained pending.</title>
+<circle cx="1070" cy="2077" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="1070" cy="2077" r="27" fill="#0e2031" stroke="#e7b66b" stroke-width="3"/>
+<circle cx="1070" cy="2077" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="1115" y="2074" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B18</text>
+<text x="1115" y="2106" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">CONCURRENCY · A terminal ledger status corresponds to a…</text>
+</a>
+<g><title>NORMAL / PLANNED: One approval creates one record</title>
+<path d="M1970 2073 L2065 1938" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="2065" cy="1938" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="2065" cy="1938" r="6" fill="#07111f" stroke="#53d9b0" stroke-width="2"/>
+<text x="2083" y="1944" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<g><title>NEGATIVE / RECORDED: Concurrent approvals of the same action</title>
+<path d="M1970 2073 L2105 2218" fill="none" stroke="#ef83ae" stroke-width="2"/>
+<circle cx="2105" cy="2218" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="2105" cy="2218" r="6" fill="#ef83ae" stroke="#ef83ae" stroke-width="2"/>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>At most one execution row is stored for the same action. | Pass. One row was saved.</title>
+<circle cx="1970" cy="2073" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="1970" cy="2073" r="27" fill="#0e2031" stroke="#e7b66b" stroke-width="3"/>
+<circle cx="1970" cy="2073" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="2015" y="2070" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B19</text>
+<text x="2015" y="2102" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">CONCURRENCY · At most one execution row is stored for t…</text>
+</a>
+<g><title>NORMAL / PLANNED: One approval causes one execution attempt</title>
+<path d="M2870 2108 L2965 1973" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="2965" cy="1973" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="2965" cy="1973" r="6" fill="#07111f" stroke="#53d9b0" stroke-width="2"/>
+<text x="2983" y="1979" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<g><title>NEGATIVE / RECORDED: Concurrent approvals: check for a second attempt</title>
+<path d="M2870 2108 L3005 2253" fill="none" stroke="#ef83ae" stroke-width="2"/>
+<circle cx="3005" cy="2253" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="3005" cy="2253" r="6" fill="#ef83ae" stroke="#ef83ae" stroke-width="2"/>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>At most one execution attempt occurs for the same action. | **Fail.** Two attempts and one row were observed.</title>
+<circle cx="2870" cy="2108" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="2870" cy="2108" r="27" fill="#0e2031" stroke="#e7b66b" stroke-width="3"/>
+<circle cx="2870" cy="2108" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="2915" y="2105" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B20</text>
+<text x="2915" y="2137" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">CONCURRENCY · At most one execution attempt occurs for…</text>
+</a>
+<g><title>NORMAL / PLANNED: Normal denial creates no execution record</title>
+<path d="M210 2522 L305 2387" fill="none" stroke="#53d9b0" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="305" cy="2387" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="305" cy="2387" r="6" fill="#07111f" stroke="#53d9b0" stroke-width="2"/>
+<text x="323" y="2393" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<g><title>NEGATIVE / RECORDED: Concurrent conflicting decisions</title>
+<path d="M210 2522 L345 2667" fill="none" stroke="#ef83ae" stroke-width="2"/>
+<circle cx="345" cy="2667" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="345" cy="2667" r="6" fill="#ef83ae" stroke="#ef83ae" stroke-width="2"/>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>A denied action has no execution record. | **Fail.** Denial and an execution record coexisted.</title>
+<circle cx="210" cy="2522" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="210" cy="2522" r="27" fill="#0e2031" stroke="#e7b66b" stroke-width="3"/>
+<circle cx="210" cy="2522" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="255" y="2519" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B21</text>
+<text x="255" y="2551" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">CONCURRENCY · A denied action has no execution record.</text>
+</a>
+<g><title>NORMAL / RECORDED: Separate actions retain their own decisions</title>
+<path d="M1110 2489 L1205 2354" fill="none" stroke="#53d9b0" stroke-width="2"/>
+<circle cx="1205" cy="2354" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="1205" cy="2354" r="6" fill="#53d9b0" stroke="#53d9b0" stroke-width="2"/>
+</g>
+<g><title>NEGATIVE / PLANNED: Attempt to mix references across actions</title>
+<path d="M1110 2489 L1245 2634" fill="none" stroke="#ef83ae" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="1245" cy="2634" r="15" fill="#142434" stroke="#142434" stroke-width="2"/>
+<circle cx="1245" cy="2634" r="6" fill="#07111f" stroke="#ef83ae" stroke-width="2"/>
+<text x="1263" y="2640" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#9eafc5">PLANNED</text>
+</g>
+<a href="https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json"><title>Each action retains its own decision and execution record. | Pass for the two tested actions.</title>
+<circle cx="1110" cy="2489" r="36" fill="#17283a" stroke="#17283a" stroke-width="2"/>
+<circle cx="1110" cy="2489" r="27" fill="#0e2031" stroke="#e7b66b" stroke-width="3"/>
+<circle cx="1110" cy="2489" r="5" fill="#35566f" stroke="#35566f" stroke-width="2"/>
+<text x="1155" y="2486" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="29" font-weight="700" fill="#edf4ff">B22</text>
+<text x="1155" y="2518" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="19" font-weight="400" fill="#9eafc5">CONCURRENCY · Each action retains its own decision and…</text>
+</a>
+<text x="65" y="2856" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="23" font-weight="400" fill="#9eafc5">Colors describe scenario kind, not pass/fail. Dashed branches are planned, not confirmed executions.</text>
+<text x="65" y="2893" font-family="Segoe UI,DejaVu Sans,sans-serif" font-size="21" font-weight="400" fill="#9eafc5">Recorded outcomes and sources: matrix catalog · Editable layout: Obsidian Canvas.</text>
 </svg>

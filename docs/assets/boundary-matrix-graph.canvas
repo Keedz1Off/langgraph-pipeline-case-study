@@ -4,684 +4,670 @@
       "id": "ba29297b6c4f8486",
       "type": "text",
       "x": 0,
-      "y": -390,
-      "width": 1680,
-      "height": 320,
-      "text": "# LangGraph integration\n\nРаздел → правило → сценарии.\n\n🟢 Обычный сценарий: допустимое действие или штатная работа.\n🩷 Отрицательный: запрещённый ввод, конфликт, отказ или прерывание.\nЦвет — ТИП сценария. Результат и вид подтверждения указаны текстом.\nПЛАН — сценарий предложен, но запуск не подтверждён. ТЕСТ В КОДЕ — наличие теста, не новый запуск.\nКарточки можно двигать; линии показывают принадлежность, а не порядок исполнения."
+      "y": -230,
+      "width": 1700,
+      "height": 170,
+      "text": "# LangGraph integration / Boundary graph\n\nGreen: normal · Pink: negative · Color is not pass/fail.\nPLANNED: execution unconfirmed. Lines show catalog membership.\nOpen GRAPH.md for the picture; select a scenario to read its source and result."
     },
     {
       "id": "bb7af9c7a7f152cf",
       "type": "text",
-      "x": 20,
-      "y": 180,
-      "width": 510,
-      "height": 420,
-      "text": "## B01\n\nOnly the owner may read, change, inspect history, or delete the thread.\n\n**Результат / запись:**\nPass. The host denied nonowner access.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 135,
+      "y": 611,
+      "width": 390,
+      "height": 150,
+      "text": "## B01\nACCESS\n\nOnly the owner may read, change, inspect history, or delete the thread.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#62cdeb"
     },
     {
       "id": "81df16e76a9c85b6",
       "type": "text",
-      "x": 650,
-      "y": 70,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nВладелец читает свой thread\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 600,
+      "y": 436,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · PLANNED**\n\nOwner reads their thread\n\nExpected: Normal operation follows the rule.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass. The host denied nonowner access.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#53d9b0"
     },
     {
       "id": "515320a33155ae92",
       "type": "text",
-      "x": 650,
-      "y": 410,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ЗАПИСАНО**\n\nДругой пользователь обращается к thread\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass. The host denied nonowner access.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 600,
+      "y": 836,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · RECORDED**\n\nAnother user accesses the thread\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Recorded result (see source limits): Pass. The host denied nonowner access.\n\nRule outcome: Pass. The host denied nonowner access.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#ef83ae"
     },
     {
       "id": "26c5108806b63461",
       "type": "text",
-      "x": 1740,
-      "y": 180,
-      "width": 510,
-      "height": 420,
-      "text": "## B02\n\nA matching user ID in a different tenant grants no access.\n\n**Результат / запись:**\nPass. Tenant scoping held.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 1035,
+      "y": 648,
+      "width": 390,
+      "height": 150,
+      "text": "## B02\nACCESS\n\nA matching user ID in a different tenant grants no access.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#62cdeb"
     },
     {
       "id": "1569eabb0caf9379",
       "type": "text",
-      "x": 2370,
-      "y": 70,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nДоступ в своём tenant\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 1500,
+      "y": 473,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · PLANNED**\n\nAccess within the user's tenant\n\nExpected: Normal operation follows the rule.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass. Tenant scoping held.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#53d9b0"
     },
     {
       "id": "a262e35b69b142d2",
       "type": "text",
-      "x": 2370,
-      "y": 410,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ЗАПИСАНО**\n\nСовпавший user ID из другого tenant\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass. Tenant scoping held.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 1500,
+      "y": 873,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · RECORDED**\n\nMatching user ID from another tenant\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Recorded result (see source limits): Pass. Tenant scoping held.\n\nRule outcome: Pass. Tenant scoping held.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#ef83ae"
     },
     {
       "id": "870e1b203d180354",
       "type": "text",
-      "x": 20,
-      "y": 920,
-      "width": 510,
-      "height": 420,
-      "text": "## B03\n\nState, history, and deletion stay scoped to the selected thread.\n\n**Результат / запись:**\nPass. Threads stayed separate.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 1935,
+      "y": 601,
+      "width": 390,
+      "height": 150,
+      "text": "## B03\nACCESS\n\nState, history, and deletion stay scoped to the selected thread.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#62cdeb"
     },
     {
       "id": "0851919014b42b9b",
       "type": "text",
-      "x": 650,
-      "y": 810,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nОперация в выбранном thread\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 2400,
+      "y": 426,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · PLANNED**\n\nOperation in the selected thread\n\nExpected: Normal operation follows the rule.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass. Threads stayed separate.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#53d9b0"
     },
     {
       "id": "162e9f6c730b415b",
       "type": "text",
-      "x": 650,
-      "y": 1150,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nОбращение к состоянию другого thread\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 2400,
+      "y": 826,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · PLANNED**\n\nAccess to another thread's state\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass. Threads stayed separate.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#ef83ae"
     },
     {
       "id": "5641ed70867a906c",
       "type": "text",
-      "x": 1740,
-      "y": 920,
-      "width": 510,
-      "height": 420,
-      "text": "## B04\n\nNote reads, searches, and deletes stay scoped to the user.\n\n**Результат / запись:**\nPass. The host selected the permitted namespace.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 2835,
+      "y": 577,
+      "width": 390,
+      "height": 150,
+      "text": "## B04\nACCESS\n\nNote reads, searches, and deletes stay scoped to the user.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#62cdeb"
     },
     {
       "id": "d29e1f622372b95c",
       "type": "text",
-      "x": 2370,
-      "y": 810,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nПользователь читает свои notes\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 3300,
+      "y": 402,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · PLANNED**\n\nUser reads their own notes\n\nExpected: Normal operation follows the rule.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass. The host selected the permitted namespace.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#53d9b0"
     },
     {
       "id": "5a728c75c7b9f513",
       "type": "text",
-      "x": 2370,
-      "y": 1150,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nЧтение notes другого пользователя\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 3300,
+      "y": 802,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · PLANNED**\n\nRead another user's notes\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass. The host selected the permitted namespace.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#ef83ae"
     },
     {
       "id": "d9db8e4b55a3bdd9",
       "type": "text",
-      "x": 20,
-      "y": 1660,
-      "width": 510,
-      "height": 420,
-      "text": "## B05\n\nDistinct test namespaces select their own data.\n\n**Результат / запись:**\nPass for the three tested names.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 175,
+      "y": 1301,
+      "width": 390,
+      "height": 150,
+      "text": "## B05\nACCESS\n\nDistinct test namespaces select their own data.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#62cdeb"
     },
     {
       "id": "77b51bf352514b88",
       "type": "text",
-      "x": 650,
-      "y": 1550,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ЗАПИСАНО**\n\nРазные namespace возвращают свои данные\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass for the three tested names.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 640,
+      "y": 1126,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · RECORDED**\n\nEach namespace returns its own data\n\nExpected: Normal operation follows the rule.\n\nResult: Recorded result (see source limits): Pass for the three tested names.\n\nRule outcome: Pass for the three tested names.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#53d9b0"
     },
     {
       "id": "b32267326e7e6aa9",
       "type": "text",
-      "x": 650,
-      "y": 1890,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nПопытка смешать два namespace\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 640,
+      "y": 1526,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · PLANNED**\n\nAttempt to mix two namespaces\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass for the three tested names.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#ef83ae"
     },
     {
       "id": "f271a19e279f2733",
       "type": "text",
-      "x": 1740,
-      "y": 1660,
-      "width": 510,
-      "height": 420,
-      "text": "## B06\n\nThe same user can access their shared notes across threads.\n\n**Результат / запись:**\nPass. Intended sharing worked.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 1075,
+      "y": 1312,
+      "width": 390,
+      "height": 150,
+      "text": "## B06\nACCESS\n\nThe same user can access their shared notes across threads.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#62cdeb"
     },
     {
       "id": "c831e5696e2ba71d",
       "type": "text",
-      "x": 2370,
-      "y": 1550,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ЗАПИСАНО**\n\nСвои notes доступны из своих разных threads\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass. Intended sharing worked.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 1540,
+      "y": 1137,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · RECORDED**\n\nOwn notes shared across own threads\n\nExpected: Normal operation follows the rule.\n\nResult: Recorded result (see source limits): Pass. Intended sharing worked.\n\nRule outcome: Pass. Intended sharing worked.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#53d9b0"
     },
     {
       "id": "b808401b8c6523b0",
       "type": "text",
-      "x": 2370,
-      "y": 1890,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nДругой пользователь запрашивает общие notes\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 1540,
+      "y": 1537,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · PLANNED**\n\nAnother user requests shared notes\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass. Intended sharing worked.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#ef83ae"
-    },
-    {
-      "id": "ebe5bbfeb52c7e35",
-      "type": "group",
-      "x": -30,
-      "y": -15,
-      "width": 3370,
-      "height": 2250,
-      "label": "ACCESS"
     },
     {
       "id": "7f6333c6ca005abd",
       "type": "text",
-      "x": 20,
-      "y": 2500,
-      "width": 510,
-      "height": 420,
-      "text": "## B07\n\nThe caller must own the action, be allowed to approve, and present the matching action reference.\n\n**Результат / запись:**\nPass. The host enforced the three checks.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 1975,
+      "y": 1257,
+      "width": 390,
+      "height": 150,
+      "text": "## B07\nAPPROVAL\n\nThe caller must own the action, be allowed to approve, and present the matching action reference.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#ab96ee"
     },
     {
       "id": "8063cd7d9f5681d8",
       "type": "text",
-      "x": 650,
-      "y": 2390,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nВладелец с правом approval подтверждает свой action\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 2440,
+      "y": 1082,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · PLANNED**\n\nAuthorized owner approves their action\n\nExpected: Normal operation follows the rule.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass. The host enforced the three checks.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#53d9b0"
     },
     {
       "id": "7433f5c9c5e4018c",
       "type": "text",
-      "x": 650,
-      "y": 2730,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nНеверный владелец, право или action reference\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 2440,
+      "y": 1482,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · PLANNED**\n\nWrong owner, permission or action reference\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass. The host enforced the three checks.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#ef83ae"
     },
     {
       "id": "e32b29de74e94055",
       "type": "text",
-      "x": 1740,
-      "y": 2500,
-      "width": 510,
-      "height": 420,
-      "text": "## B08\n\nInvalid input is rejected. Corrected input is accepted.\n\n**Результат / запись:**\nPass. The typed schema behaved as expected.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 2875,
+      "y": 1261,
+      "width": 390,
+      "height": 150,
+      "text": "## B08\nAPPROVAL\n\nInvalid input is rejected. Corrected input is accepted.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#ab96ee"
     },
     {
       "id": "067dddab9470190c",
       "type": "text",
-      "x": 2370,
-      "y": 2390,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ЗАПИСАНО**\n\nИсправленный ввод соответствует схеме\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass. The typed schema behaved as expected.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 3340,
+      "y": 1086,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · RECORDED**\n\nCorrected input matches the schema\n\nExpected: Normal operation follows the rule.\n\nResult: Recorded result (see source limits): Pass. The typed schema behaved as expected.\n\nRule outcome: Pass. The typed schema behaved as expected.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#53d9b0"
     },
     {
       "id": "0a3ce427b3aecdbf",
       "type": "text",
-      "x": 2370,
-      "y": 2730,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ЗАПИСАНО**\n\nВвод нарушает typed schema\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass. The typed schema behaved as expected.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 3340,
+      "y": 1486,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · RECORDED**\n\nInput violates the typed schema\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Recorded result (see source limits): Pass. The typed schema behaved as expected.\n\nRule outcome: Pass. The typed schema behaved as expected.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#ef83ae"
     },
     {
       "id": "a76ca57a651bffd6",
       "type": "text",
-      "x": 20,
-      "y": 3240,
-      "width": 510,
-      "height": 420,
-      "text": "## B09\n\nThe ledger has zero execution records while pending and after ordinary denial.\n\n**Результат / запись:**\nPass. Both scenarios had zero records.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 135,
+      "y": 1987,
+      "width": 390,
+      "height": 150,
+      "text": "## B09\nAPPROVAL\n\nThe ledger has zero execution records while pending and after ordinary denial.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#ab96ee"
     },
     {
       "id": "a20de7c5bbd3f508",
       "type": "text",
-      "x": 650,
-      "y": 3130,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nОдобренное действие выполняется\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 600,
+      "y": 1812,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · PLANNED**\n\nApproved action executes\n\nExpected: Normal operation follows the rule.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass. Both scenarios had zero records.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#53d9b0"
     },
     {
       "id": "ff9f25ea3074412c",
       "type": "text",
-      "x": 650,
-      "y": 3470,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ЗАПИСАНО**\n\nPending или denied без записи выполнения\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass. Both scenarios had zero records.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 600,
+      "y": 2212,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · RECORDED**\n\nPending or denied action has no execution record\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Recorded result (see source limits): Pass. Both scenarios had zero records.\n\nRule outcome: Pass. Both scenarios had zero records.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#ef83ae"
     },
     {
       "id": "1d93c09db94e278a",
       "type": "text",
-      "x": 1740,
-      "y": 3240,
-      "width": 510,
-      "height": 420,
-      "text": "## B10\n\nA later approval of the same action adds no second execution.\n\n**Результат / запись:**\nPass for the sequential check.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 1035,
+      "y": 1969,
+      "width": 390,
+      "height": 150,
+      "text": "## B10\nAPPROVAL\n\nA later approval of the same action adds no second execution.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#ab96ee"
     },
     {
       "id": "b06b8914209c8513",
       "type": "text",
-      "x": 2370,
-      "y": 3130,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nПервое одобрение выполняется один раз\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 1500,
+      "y": 1794,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · PLANNED**\n\nFirst approval executes once\n\nExpected: Normal operation follows the rule.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass for the sequential check.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#53d9b0"
     },
     {
       "id": "93387d2f4109bb1d",
       "type": "text",
-      "x": 2370,
-      "y": 3470,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ЗАПИСАНО**\n\nПовторное последовательное одобрение\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass for the sequential check.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 1500,
+      "y": 2194,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · RECORDED**\n\nRepeated sequential approval\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Recorded result (see source limits): Pass for the sequential check.\n\nRule outcome: Pass for the sequential check.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#ef83ae"
-    },
-    {
-      "id": "a825a6c0269b6011",
-      "type": "group",
-      "x": -30,
-      "y": 2305,
-      "width": 3370,
-      "height": 1510,
-      "label": "APPROVAL"
     },
     {
       "id": "0779b624610c53af",
       "type": "text",
-      "x": 20,
-      "y": 4080,
-      "width": 510,
-      "height": 420,
-      "text": "## B11\n\nA new process can recover checkpoints, notes, and pending decisions.\n\n**Результат / запись:**\nPass. Saved state recovered.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 1935,
+      "y": 1920,
+      "width": 390,
+      "height": 150,
+      "text": "## B11\nPERSISTENCE\n\nA new process can recover checkpoints, notes, and pending decisions.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#75c6a1"
     },
     {
       "id": "edc1aff6c4d525d4",
       "type": "text",
-      "x": 650,
-      "y": 3970,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ЗАПИСАНО**\n\nЧистый перезапуск восстанавливает saved state\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass. Saved state recovered.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 2400,
+      "y": 1745,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · RECORDED**\n\nClean restart restores saved state\n\nExpected: Normal operation follows the rule.\n\nResult: Recorded result (see source limits): Pass. Saved state recovered.\n\nRule outcome: Pass. Saved state recovered.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#53d9b0"
     },
     {
       "id": "e3c4d8d2f7d910b2",
       "type": "text",
-      "x": 650,
-      "y": 4310,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nПрерывание записи перед перезапуском\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 2400,
+      "y": 2145,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · PLANNED**\n\nInterrupted write before restart\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass. Saved state recovered.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#ef83ae"
     },
     {
       "id": "32dd8f5374f4aac3",
       "type": "text",
-      "x": 1740,
-      "y": 4080,
-      "width": 510,
-      "height": 420,
-      "text": "## B12\n\nIn-memory notes disappear. Persisted workflow state survives.\n\n**Результат / запись:**\nPass. The two storage modes behaved as expected.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 2835,
+      "y": 1950,
+      "width": 390,
+      "height": 150,
+      "text": "## B12\nPERSISTENCE\n\nIn-memory notes disappear. Persisted workflow state survives.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#75c6a1"
     },
     {
       "id": "ce7cd0d3cbde897c",
       "type": "text",
-      "x": 2370,
-      "y": 3970,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ЗАПИСАНО**\n\nПосле перезапуска сохраняется persistent state\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass. The two storage modes behaved as expected.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 3300,
+      "y": 1775,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · RECORDED**\n\nPersistent state survives restart\n\nExpected: Normal operation follows the rule.\n\nResult: Recorded result (see source limits): Pass. The two storage modes behaved as expected.\n\nRule outcome: Pass. The two storage modes behaved as expected.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#53d9b0"
     },
     {
       "id": "8c1544b8563725fb",
       "type": "text",
-      "x": 2370,
-      "y": 4310,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nОжидание восстановления непостоянных notes\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 3300,
+      "y": 2175,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · PLANNED**\n\nAttempt to restore nonpersistent notes\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass. The two storage modes behaved as expected.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#ef83ae"
     },
     {
       "id": "b7847540f572fe96",
       "type": "text",
-      "x": 20,
-      "y": 4820,
-      "width": 510,
-      "height": 420,
-      "text": "## B13\n\nThe other adapter can read committed notes after reopening the database.\n\n**Результат / запись:**\nPass within one process.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 175,
+      "y": 2664,
+      "width": 390,
+      "height": 150,
+      "text": "## B13\nPERSISTENCE\n\nThe other adapter can read committed notes after reopening the database.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#75c6a1"
     },
     {
       "id": "8d61ecec74f42bce",
       "type": "text",
-      "x": 650,
-      "y": 4710,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ЗАПИСАНО**\n\nДругой adapter читает committed notes\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass within one process.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 640,
+      "y": 2489,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · RECORDED**\n\nAnother adapter reads committed notes\n\nExpected: Normal operation follows the rule.\n\nResult: Recorded result (see source limits): Pass within one process.\n\nRule outcome: Pass within one process.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#53d9b0"
     },
     {
       "id": "f8aa7da4d7ef169d",
       "type": "text",
-      "x": 650,
-      "y": 5050,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nЧтение до фиксации транзакции\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 640,
+      "y": 2889,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · PLANNED**\n\nRead before transaction commit\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass within one process.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#ef83ae"
     },
     {
       "id": "d595f712c9773f4d",
       "type": "text",
-      "x": 1740,
-      "y": 4820,
-      "width": 510,
-      "height": 420,
-      "text": "## B14\n\nUncommitted execution data rolls back. Previously saved data survives.\n\n**Результат / запись:**\nPass at the tested checkpoint.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 1075,
+      "y": 2624,
+      "width": 390,
+      "height": 150,
+      "text": "## B14\nPERSISTENCE\n\nUncommitted execution data rolls back. Previously saved data survives.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#75c6a1"
     },
     {
       "id": "1308f9978081f6b9",
       "type": "text",
-      "x": 2370,
-      "y": 4710,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nЗавершённая транзакция сохраняет данные\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 1540,
+      "y": 2449,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · PLANNED**\n\nCommitted transaction preserves data\n\nExpected: Normal operation follows the rule.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass at the tested checkpoint.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#53d9b0"
     },
     {
       "id": "5aadbb61602b4f65",
       "type": "text",
-      "x": 2370,
-      "y": 5050,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ЗАПИСАНО**\n\nОстановка процесса до commit\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass at the tested checkpoint.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 1540,
+      "y": 2849,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · RECORDED**\n\nProcess stops before commit\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Recorded result (see source limits): Pass at the tested checkpoint.\n\nRule outcome: Pass at the tested checkpoint.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#ef83ae"
     },
     {
       "id": "ec54cd02a9fac9ed",
       "type": "text",
-      "x": 20,
-      "y": 5560,
-      "width": 510,
-      "height": 420,
-      "text": "## B15\n\nCommitted approval and its one execution record survive.\n\n**Результат / запись:**\nPass at the tested checkpoint.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 1975,
+      "y": 2592,
+      "width": 390,
+      "height": 150,
+      "text": "## B15\nPERSISTENCE\n\nCommitted approval and its one execution record survive.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#75c6a1"
     },
     {
       "id": "1ce3c619733e4465",
       "type": "text",
-      "x": 650,
-      "y": 5450,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nCommitted approval и запись переживают рестарт\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 2440,
+      "y": 2417,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · PLANNED**\n\nCommitted approval and record survive restart\n\nExpected: Normal operation follows the rule.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass at the tested checkpoint.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#53d9b0"
     },
     {
       "id": "6e10dd1c56bf68a4",
       "type": "text",
-      "x": 650,
-      "y": 5790,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ЗАПИСАНО**\n\nОстановка процесса после commit\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass at the tested checkpoint.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 2440,
+      "y": 2817,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · RECORDED**\n\nProcess stops after commit\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Recorded result (see source limits): Pass at the tested checkpoint.\n\nRule outcome: Pass at the tested checkpoint.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#ef83ae"
     },
     {
       "id": "85c0f847b03e3fbe",
       "type": "text",
-      "x": 1740,
-      "y": 5560,
-      "width": 510,
-      "height": 420,
-      "text": "## B16\n\nSaved notes and checkpoints remain readable and integrity checks pass.\n\n**Результат / запись:**\nPass at the tested points.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 2875,
+      "y": 2640,
+      "width": 390,
+      "height": 150,
+      "text": "## B16\nPERSISTENCE\n\nSaved notes and checkpoints remain readable and integrity checks pass.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#75c6a1"
     },
     {
       "id": "37ac6ceaf8d96800",
       "type": "text",
-      "x": 2370,
-      "y": 5450,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nСохранённые notes и checkpoints читаются\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 3340,
+      "y": 2465,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · PLANNED**\n\nSaved notes and checkpoints remain readable\n\nExpected: Normal operation follows the rule.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass at the tested points.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#53d9b0"
     },
     {
       "id": "26931adad6248315",
       "type": "text",
-      "x": 2370,
-      "y": 5790,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ЗАПИСАНО**\n\nПрерывание процесса и проверка SQLite integrity\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass at the tested points.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 3340,
+      "y": 2865,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · RECORDED**\n\nProcess interruption and SQLite integrity check\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Recorded result (see source limits): Pass at the tested points.\n\nRule outcome: Pass at the tested points.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#ef83ae"
     },
     {
       "id": "9da91608af0e762a",
       "type": "text",
-      "x": 20,
-      "y": 6300,
-      "width": 510,
-      "height": 420,
-      "text": "## B17\n\nThe retry completes the workflow and records one execution.\n\n**Результат / запись:**\nPass. The retry left one record.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 135,
+      "y": 3331,
+      "width": 390,
+      "height": 150,
+      "text": "## B17\nPERSISTENCE\n\nThe retry completes the workflow and records one execution.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#75c6a1"
     },
     {
       "id": "ea5990ba215f64f7",
       "type": "text",
-      "x": 650,
-      "y": 6190,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ЗАПИСАНО**\n\nРазрешённый retry после rollback\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass. The retry left one record.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 600,
+      "y": 3156,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · RECORDED**\n\nAllowed retry after rollback\n\nExpected: Normal operation follows the rule.\n\nResult: Recorded result (see source limits): Pass. The retry left one record.\n\nRule outcome: Pass. The retry left one record.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#53d9b0"
     },
     {
       "id": "cc32b16a4f641140",
       "type": "text",
-      "x": 650,
-      "y": 6530,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nПовторное выполнение уже завершённого action\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 600,
+      "y": 3556,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · PLANNED**\n\nRepeat execution of a completed action\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass. The retry left one record.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#ef83ae"
-    },
-    {
-      "id": "6006c0facac37f11",
-      "type": "group",
-      "x": -30,
-      "y": 3885,
-      "width": 3370,
-      "height": 2990,
-      "label": "PERSISTENCE"
     },
     {
       "id": "f04a182615ae21b1",
       "type": "text",
-      "x": 20,
-      "y": 7140,
-      "width": 510,
-      "height": 420,
-      "text": "## B18\n\nA terminal ledger status corresponds to a terminal workflow.\n\n**Результат / запись:**\n**Fail.** The ledger was approved and the workflow remained pending.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 1035,
+      "y": 3278,
+      "width": 390,
+      "height": 150,
+      "text": "## B18\nCONCURRENCY\n\nA terminal ledger status corresponds to a terminal workflow.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#e7b66b"
     },
     {
       "id": "b68ecef7c5ecf3b3",
       "type": "text",
-      "x": 650,
-      "y": 7030,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nОдно решение согласовано с workflow checkpoint\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 1500,
+      "y": 3103,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · PLANNED**\n\nSingle decision agrees with workflow checkpoint\n\nExpected: Normal operation follows the rule.\n\nResult: Not run; proposed scenario.\n\nRule outcome: **Fail.** The ledger was approved and the workflow remained pending.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#53d9b0"
     },
     {
       "id": "65f087d551e0dd39",
       "type": "text",
-      "x": 650,
-      "y": 7370,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ЗАПИСАНО**\n\nПерекрывающиеся решения создают рассогласование\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** См. записанный результат правила и исходные ограничения: **Fail.** The ledger was approved and the workflow remained pending.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 1500,
+      "y": 3503,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · RECORDED**\n\nOverlapping decisions create inconsistent state\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Recorded result (see source limits): **Fail.** The ledger was approved and the workflow remained pending.\n\nRule outcome: **Fail.** The ledger was approved and the workflow remained pending.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#ef83ae"
     },
     {
       "id": "1a9331e9c0b3a9fc",
       "type": "text",
-      "x": 1740,
-      "y": 7140,
-      "width": 510,
-      "height": 420,
-      "text": "## B19\n\nAt most one execution row is stored for the same action.\n\n**Результат / запись:**\nPass. One row was saved.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 1935,
+      "y": 3272,
+      "width": 390,
+      "height": 150,
+      "text": "## B19\nCONCURRENCY\n\nAt most one execution row is stored for the same action.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#e7b66b"
     },
     {
       "id": "48ede857e65a9792",
       "type": "text",
-      "x": 2370,
-      "y": 7030,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nОдно одобрение создаёт одну запись\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 2400,
+      "y": 3097,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · PLANNED**\n\nOne approval creates one record\n\nExpected: Normal operation follows the rule.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass. One row was saved.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#53d9b0"
     },
     {
       "id": "0577a34e39e1c723",
       "type": "text",
-      "x": 2370,
-      "y": 7370,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ЗАПИСАНО**\n\nОдновременные одобрения одного action\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass. One row was saved.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 2400,
+      "y": 3497,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · RECORDED**\n\nConcurrent approvals of the same action\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Recorded result (see source limits): Pass. One row was saved.\n\nRule outcome: Pass. One row was saved.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#ef83ae"
     },
     {
       "id": "bde58e3b77b70267",
       "type": "text",
-      "x": 20,
-      "y": 7880,
-      "width": 510,
-      "height": 420,
-      "text": "## B20\n\nAt most one execution attempt occurs for the same action.\n\n**Результат / запись:**\n**Fail.** Two attempts and one row were observed.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 2835,
+      "y": 3328,
+      "width": 390,
+      "height": 150,
+      "text": "## B20\nCONCURRENCY\n\nAt most one execution attempt occurs for the same action.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#e7b66b"
     },
     {
       "id": "b20bce0d02b52589",
       "type": "text",
-      "x": 650,
-      "y": 7770,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nОдно одобрение даёт одну попытку выполнения\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 3300,
+      "y": 3153,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · PLANNED**\n\nOne approval causes one execution attempt\n\nExpected: Normal operation follows the rule.\n\nResult: Not run; proposed scenario.\n\nRule outcome: **Fail.** Two attempts and one row were observed.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#53d9b0"
     },
     {
       "id": "6115c0fb274bb74b",
       "type": "text",
-      "x": 650,
-      "y": 8110,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ЗАПИСАНО**\n\nОдновременные одобрения: поиск второй попытки\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** См. записанный результат правила и исходные ограничения: **Fail.** Two attempts and one row were observed.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 3300,
+      "y": 3553,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · RECORDED**\n\nConcurrent approvals: check for a second attempt\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Recorded result (see source limits): **Fail.** Two attempts and one row were observed.\n\nRule outcome: **Fail.** Two attempts and one row were observed.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#ef83ae"
     },
     {
       "id": "35326d09951ff53b",
       "type": "text",
-      "x": 1740,
-      "y": 7880,
-      "width": 510,
-      "height": 420,
-      "text": "## B21\n\nA denied action has no execution record.\n\n**Результат / запись:**\n**Fail.** Denial and an execution record coexisted.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 175,
+      "y": 3990,
+      "width": 390,
+      "height": 150,
+      "text": "## B21\nCONCURRENCY\n\nA denied action has no execution record.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#e7b66b"
     },
     {
       "id": "53837cf27de43745",
       "type": "text",
-      "x": 2370,
-      "y": 7770,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nОбычный отказ не создаёт execution record\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 640,
+      "y": 3815,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · PLANNED**\n\nNormal denial creates no execution record\n\nExpected: Normal operation follows the rule.\n\nResult: Not run; proposed scenario.\n\nRule outcome: **Fail.** Denial and an execution record coexisted.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#53d9b0"
     },
     {
       "id": "f664201ba838bd75",
       "type": "text",
-      "x": 2370,
-      "y": 8110,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ЗАПИСАНО**\n\nОдновременные конфликтующие решения\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** См. записанный результат правила и исходные ограничения: **Fail.** Denial and an execution record coexisted.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 640,
+      "y": 4215,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · RECORDED**\n\nConcurrent conflicting decisions\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Recorded result (see source limits): **Fail.** Denial and an execution record coexisted.\n\nRule outcome: **Fail.** Denial and an execution record coexisted.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#ef83ae"
     },
     {
       "id": "2b9f1101fee23d8c",
       "type": "text",
-      "x": 20,
-      "y": 8620,
-      "width": 510,
-      "height": 420,
-      "text": "## B22\n\nEach action retains its own decision and execution record.\n\n**Результат / запись:**\nPass for the two tested actions.\n\n[Исходная строка](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)"
+      "x": 1075,
+      "y": 3937,
+      "width": 390,
+      "height": 150,
+      "text": "## B22\nCONCURRENCY\n\nEach action retains its own decision and execution record.\n\n[Source](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/matrices/boundaries.json)",
+      "color": "#e7b66b"
     },
     {
       "id": "6f1cbfe828121702",
       "type": "text",
-      "x": 650,
-      "y": 8510,
-      "width": 900,
-      "height": 310,
-      "text": "## ОБЫЧНЫЙ\n**ЗАПИСАНО**\n\nРазные actions сохраняют свои решения\n\n**Ожидаем:** Штатная операция выполняется с соблюдением правила.\n\n**Результат:** См. записанный результат правила и исходные ограничения: Pass for the two tested actions.\n\n[Подтверждающая запись](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
+      "x": 1540,
+      "y": 3762,
+      "width": 390,
+      "height": 170,
+      "text": "**NORMAL · RECORDED**\n\nSeparate actions retain their own decisions\n\nExpected: Normal operation follows the rule.\n\nResult: Recorded result (see source limits): Pass for the two tested actions.\n\nRule outcome: Pass for the two tested actions.\n\nLimits: See original scope and evidence; this is a presentation update.\n\n[Evidence](https://github.com/Keedz1Off/langgraph-pipeline-case-study/blob/4a89ba7d8dee99694b6054a73658485d31ca4d83/evidence/results.json)",
       "color": "#53d9b0"
     },
     {
       "id": "50a8d7853bda0465",
       "type": "text",
-      "x": 650,
-      "y": 8850,
-      "width": 900,
-      "height": 310,
-      "text": "## ОТРИЦАТЕЛЬНЫЙ\n**ПЛАН · НЕ ПРОВЕРЕНО**\n\nПопытка перепутать references разных actions\n\n**Ожидаем:** Правило сохраняется; запрещённый эффект не возникает.\n\n**Результат:** Не запускался; это план проверки.",
+      "x": 1540,
+      "y": 4162,
+      "width": 390,
+      "height": 170,
+      "text": "**NEGATIVE · PLANNED**\n\nAttempt to mix references across actions\n\nExpected: The rule holds; no forbidden effect occurs.\n\nResult: Not run; proposed scenario.\n\nRule outcome: Pass for the two tested actions.\n\nLimits: See original scope and evidence; this is a presentation update.",
       "color": "#ef83ae"
-    },
-    {
-      "id": "6ad00476c021a4d6",
-      "type": "group",
-      "x": -30,
-      "y": 6945,
-      "width": 3370,
-      "height": 2250,
-      "label": "CONCURRENCY"
     }
   ],
   "edges": [
@@ -691,8 +677,10 @@
       "fromSide": "right",
       "toNode": "81df16e76a9c85b6",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "PLANNED"
     },
     {
       "id": "5c6ca013c7b38016",
@@ -700,8 +688,18 @@
       "fromSide": "right",
       "toNode": "515320a33155ae92",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "RECORDED"
+    },
+    {
+      "id": "68ea60613e351b94",
+      "fromNode": "bb7af9c7a7f152cf",
+      "toNode": "26c5108806b63461",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "4cb68eecd8867a86",
@@ -709,8 +707,10 @@
       "fromSide": "right",
       "toNode": "1569eabb0caf9379",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "PLANNED"
     },
     {
       "id": "c900addd7b1ca854",
@@ -718,8 +718,18 @@
       "fromSide": "right",
       "toNode": "a262e35b69b142d2",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "RECORDED"
+    },
+    {
+      "id": "19d30c577667c42b",
+      "fromNode": "26c5108806b63461",
+      "toNode": "870e1b203d180354",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "c648b85be1941971",
@@ -727,8 +737,10 @@
       "fromSide": "right",
       "toNode": "0851919014b42b9b",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "PLANNED"
     },
     {
       "id": "ebf4179f83d017e3",
@@ -736,8 +748,18 @@
       "fromSide": "right",
       "toNode": "162e9f6c730b415b",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "PLANNED"
+    },
+    {
+      "id": "5fcb0d5e4f5c58cd",
+      "fromNode": "870e1b203d180354",
+      "toNode": "5641ed70867a906c",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "ce230bffe68ec2c3",
@@ -745,8 +767,10 @@
       "fromSide": "right",
       "toNode": "d29e1f622372b95c",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "PLANNED"
     },
     {
       "id": "c68d9f5037b1defe",
@@ -754,8 +778,18 @@
       "fromSide": "right",
       "toNode": "5a728c75c7b9f513",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "PLANNED"
+    },
+    {
+      "id": "88efc74a5bdfa3a5",
+      "fromNode": "5641ed70867a906c",
+      "toNode": "d9db8e4b55a3bdd9",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "0e32c202bf81c35b",
@@ -763,8 +797,10 @@
       "fromSide": "right",
       "toNode": "77b51bf352514b88",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "RECORDED"
     },
     {
       "id": "20d22e7ed7b4566f",
@@ -772,8 +808,18 @@
       "fromSide": "right",
       "toNode": "b32267326e7e6aa9",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "PLANNED"
+    },
+    {
+      "id": "400839651b35384f",
+      "fromNode": "d9db8e4b55a3bdd9",
+      "toNode": "f271a19e279f2733",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "e24a400d63b8d928",
@@ -781,8 +827,10 @@
       "fromSide": "right",
       "toNode": "c831e5696e2ba71d",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "RECORDED"
     },
     {
       "id": "ec1bff9de76c8db3",
@@ -790,8 +838,10 @@
       "fromSide": "right",
       "toNode": "b808401b8c6523b0",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "PLANNED"
     },
     {
       "id": "7367bb63e4af73e9",
@@ -799,8 +849,10 @@
       "fromSide": "right",
       "toNode": "8063cd7d9f5681d8",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "PLANNED"
     },
     {
       "id": "ce5b6c1486a1fcc3",
@@ -808,8 +860,18 @@
       "fromSide": "right",
       "toNode": "7433f5c9c5e4018c",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "PLANNED"
+    },
+    {
+      "id": "75a65afa2a6b479a",
+      "fromNode": "7f6333c6ca005abd",
+      "toNode": "e32b29de74e94055",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "0a46b819740342c3",
@@ -817,8 +879,10 @@
       "fromSide": "right",
       "toNode": "067dddab9470190c",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "RECORDED"
     },
     {
       "id": "c13cc95b348e37f4",
@@ -826,8 +890,18 @@
       "fromSide": "right",
       "toNode": "0a3ce427b3aecdbf",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "RECORDED"
+    },
+    {
+      "id": "fa23245434807c59",
+      "fromNode": "e32b29de74e94055",
+      "toNode": "a76ca57a651bffd6",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "fe351fd6d03f7498",
@@ -835,8 +909,10 @@
       "fromSide": "right",
       "toNode": "a20de7c5bbd3f508",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "PLANNED"
     },
     {
       "id": "fd6ed15efcd618df",
@@ -844,8 +920,18 @@
       "fromSide": "right",
       "toNode": "ff9f25ea3074412c",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "RECORDED"
+    },
+    {
+      "id": "9671c6ee2e03e16a",
+      "fromNode": "a76ca57a651bffd6",
+      "toNode": "1d93c09db94e278a",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "8d6b2efa0cc074bc",
@@ -853,8 +939,10 @@
       "fromSide": "right",
       "toNode": "b06b8914209c8513",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "PLANNED"
     },
     {
       "id": "dc3fc1ac469eaa38",
@@ -862,8 +950,10 @@
       "fromSide": "right",
       "toNode": "93387d2f4109bb1d",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "RECORDED"
     },
     {
       "id": "1789eff86d080ed4",
@@ -871,8 +961,10 @@
       "fromSide": "right",
       "toNode": "edc1aff6c4d525d4",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "RECORDED"
     },
     {
       "id": "7ac0f0ecc0741f7d",
@@ -880,8 +972,18 @@
       "fromSide": "right",
       "toNode": "e3c4d8d2f7d910b2",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "PLANNED"
+    },
+    {
+      "id": "8350b6ca68cbad9e",
+      "fromNode": "0779b624610c53af",
+      "toNode": "32dd8f5374f4aac3",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "6d49c5832136b2ef",
@@ -889,8 +991,10 @@
       "fromSide": "right",
       "toNode": "ce7cd0d3cbde897c",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "RECORDED"
     },
     {
       "id": "00cf713f2c8d81d8",
@@ -898,8 +1002,18 @@
       "fromSide": "right",
       "toNode": "8c1544b8563725fb",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "PLANNED"
+    },
+    {
+      "id": "5b0b89f5718dd150",
+      "fromNode": "32dd8f5374f4aac3",
+      "toNode": "b7847540f572fe96",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "bd85079e179952c2",
@@ -907,8 +1021,10 @@
       "fromSide": "right",
       "toNode": "8d61ecec74f42bce",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "RECORDED"
     },
     {
       "id": "0894c0b144af3b5e",
@@ -916,8 +1032,18 @@
       "fromSide": "right",
       "toNode": "f8aa7da4d7ef169d",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "PLANNED"
+    },
+    {
+      "id": "2b04ac251a4672ac",
+      "fromNode": "b7847540f572fe96",
+      "toNode": "d595f712c9773f4d",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "2fe49fa1343efebd",
@@ -925,8 +1051,10 @@
       "fromSide": "right",
       "toNode": "1308f9978081f6b9",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "PLANNED"
     },
     {
       "id": "ef4c33603e7b0748",
@@ -934,8 +1062,18 @@
       "fromSide": "right",
       "toNode": "5aadbb61602b4f65",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "RECORDED"
+    },
+    {
+      "id": "8efaf7c5b1af08e0",
+      "fromNode": "d595f712c9773f4d",
+      "toNode": "ec54cd02a9fac9ed",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "41e9ac4ab50e85de",
@@ -943,8 +1081,10 @@
       "fromSide": "right",
       "toNode": "1ce3c619733e4465",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "PLANNED"
     },
     {
       "id": "bef0681caa48ef6c",
@@ -952,8 +1092,18 @@
       "fromSide": "right",
       "toNode": "6e10dd1c56bf68a4",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "RECORDED"
+    },
+    {
+      "id": "70340d8268f421db",
+      "fromNode": "ec54cd02a9fac9ed",
+      "toNode": "85c0f847b03e3fbe",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "fd428aec76601dce",
@@ -961,8 +1111,10 @@
       "fromSide": "right",
       "toNode": "37ac6ceaf8d96800",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "PLANNED"
     },
     {
       "id": "f08513d2cb6320f7",
@@ -970,8 +1122,18 @@
       "fromSide": "right",
       "toNode": "26931adad6248315",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "RECORDED"
+    },
+    {
+      "id": "b860c73274c180f3",
+      "fromNode": "85c0f847b03e3fbe",
+      "toNode": "9da91608af0e762a",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "aa209a52e57b19b9",
@@ -979,8 +1141,10 @@
       "fromSide": "right",
       "toNode": "ea5990ba215f64f7",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "RECORDED"
     },
     {
       "id": "841c52accb04a659",
@@ -988,8 +1152,10 @@
       "fromSide": "right",
       "toNode": "cc32b16a4f641140",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "PLANNED"
     },
     {
       "id": "d7f1ab8b5475adc3",
@@ -997,8 +1163,10 @@
       "fromSide": "right",
       "toNode": "b68ecef7c5ecf3b3",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "PLANNED"
     },
     {
       "id": "bed23047551b28f1",
@@ -1006,8 +1174,18 @@
       "fromSide": "right",
       "toNode": "65f087d551e0dd39",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "RECORDED"
+    },
+    {
+      "id": "66fc87078beb61d3",
+      "fromNode": "f04a182615ae21b1",
+      "toNode": "1a9331e9c0b3a9fc",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "8e2c00f8d3d12042",
@@ -1015,8 +1193,10 @@
       "fromSide": "right",
       "toNode": "48ede857e65a9792",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "PLANNED"
     },
     {
       "id": "aadc7ce87f56067e",
@@ -1024,8 +1204,18 @@
       "fromSide": "right",
       "toNode": "0577a34e39e1c723",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "RECORDED"
+    },
+    {
+      "id": "3c3fb18412687274",
+      "fromNode": "1a9331e9c0b3a9fc",
+      "toNode": "bde58e3b77b70267",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "ed49b634e103a04c",
@@ -1033,8 +1223,10 @@
       "fromSide": "right",
       "toNode": "b20bce0d02b52589",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "PLANNED"
     },
     {
       "id": "09bc30d99c036d9c",
@@ -1042,8 +1234,18 @@
       "fromSide": "right",
       "toNode": "6115c0fb274bb74b",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "RECORDED"
+    },
+    {
+      "id": "f54726eaa86ca5fd",
+      "fromNode": "bde58e3b77b70267",
+      "toNode": "35326d09951ff53b",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "a81be1f5100099ad",
@@ -1051,8 +1253,10 @@
       "fromSide": "right",
       "toNode": "53837cf27de43745",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "PLANNED"
     },
     {
       "id": "724c3d7a0a75044e",
@@ -1060,8 +1264,18 @@
       "fromSide": "right",
       "toNode": "f664201ba838bd75",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "RECORDED"
+    },
+    {
+      "id": "c95cfdcc1af4e777",
+      "fromNode": "35326d09951ff53b",
+      "toNode": "2b9f1101fee23d8c",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#263b54"
     },
     {
       "id": "aca2f009eec0ef5e",
@@ -1069,8 +1283,10 @@
       "fromSide": "right",
       "toNode": "6f1cbfe828121702",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#53d9b0"
+      "color": "#53d9b0",
+      "label": "RECORDED"
     },
     {
       "id": "3bd6a594cdfff118",
@@ -1078,8 +1294,10 @@
       "fromSide": "right",
       "toNode": "50a8d7853bda0465",
       "toSide": "left",
+      "fromEnd": "none",
       "toEnd": "none",
-      "color": "#ef83ae"
+      "color": "#ef83ae",
+      "label": "PLANNED"
     }
   ]
 }
