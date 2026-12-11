@@ -36,6 +36,7 @@
     "lab/test_persistence.py",
     "lab/test_resilience.py",
     "matrices/boundaries.json",
+    "package-manifest.json",
     "scripts/render_boundary_graph.py",
     "scripts/render_matrix_view.py",
     "security/decisions.json",
