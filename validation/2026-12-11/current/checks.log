@@ -1,0 +1,28 @@
+....................................................................F.FF [ 98%]
+.                                                                        [100%]
+================================== FAILURES ===================================
+__________ test_terminal_host_status_has_terminal_graph_after_crash ___________
+lab\test_resilience.py:255: in test_terminal_host_status_has_terminal_graph_after_crash
+    assert result["after"]["graph_next"] == [], (
+E   AssertionError: Synthetic host committed its ledger but the graph did not finish: {'status': 'approved', 'effect_count': 1, 'graph_next': ['approval'], 'graph_values': {'handle': '9bfb959f-91c3-48ab-8afd-b1a4fd3cb2f0', 'action': {'operation': 'record_demo', 'record': 'synthetic-only'}, 'action_digest': '82d1a878bef3f93853b15d10f046a6d23c8612073d0f909162665c7870f785c7'}, 'note': {'text': 'SYNTHETIC-PERSISTED'}, 'integrity': {'host.sqlite': 'ok', 'notes.sqlite': 'ok', 'checkpoints.sqlite': 'ok'}, 'sqlite_settings': {'host.sqlite': {'journal_mode': 'delete', 'synchronous': 2}, 'notes.sqlite': {'journal_mode': 'delete', 'synchronous': 2}, 'checkpoints.sqlite': {'journal_mode': 'wal', 'synchronous': 2}}}
+E   assert ['approval'] == []
+E     
+E     Left contains one more item: 'approval'
+E     Use -v to get more diff
+_____________ test_overlapping_approvals_attempt_effect_only_once _____________
+lab\test_resilience.py:347: in test_overlapping_approvals_attempt_effect_only_once
+    assert result["effect_attempts"] == 1, result
+E   AssertionError: {'decisions': [True, True], 'same_action': True, 'schedule': 'both reach validated decision; commit worker A then work...mpleted', 'pid': 29972, 'handle': '2584ed85-629f-438a-b26b-5d1285dc287c', 'outcome': 'approved'}], 'stderr': ''}], ...}
+E   assert 2 == 1
+_________ test_overlapping_opposite_decisions_keep_ledger_consistent __________
+lab\test_resilience.py:353: in test_overlapping_opposite_decisions_keep_ledger_consistent
+    assert not (after["status"] == "denied" and after["effect_count"] != 0), result
+E   AssertionError: {'decisions': [True, False], 'same_action': True, 'schedule': 'both reach validated decision; commit worker A then wor...completed', 'pid': 39292, 'handle': 'a5874b55-3777-4c99-8836-382a98b87668', 'outcome': 'denied'}], 'stderr': ''}], ...}
+E   assert not ('denied' == 'denied'
+E     
+E       denied and 1 != 0)
+=========================== short test summary info ===========================
+FAILED lab/test_resilience.py::test_terminal_host_status_has_terminal_graph_after_crash
+FAILED lab/test_resilience.py::test_overlapping_approvals_attempt_effect_only_once
+FAILED lab/test_resilience.py::test_overlapping_opposite_decisions_keep_ledger_consistent
+3 failed, 70 passed in 139.35s (0:02:19)

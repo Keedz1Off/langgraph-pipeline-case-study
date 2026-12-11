@@ -1,0 +1,65 @@
+{
+  "parent_pid": 12828,
+  "child_exit": 0,
+  "observed": {
+    "pid": 23336,
+    "instance": "1be8b753-b618-42a2-8b6b-2d105c9ffade",
+    "mode": "inspect",
+    "denied": [
+      "other-owner-read",
+      "other-tenant-read",
+      "other-owner-approval",
+      "missing-role-approval"
+    ],
+    "snapshot": {
+      "messages": {
+        "alice": [
+          "SYNTHETIC-ALICE"
+        ],
+        "bob": [
+          "SYNTHETIC-BOB"
+        ],
+        "other": [
+          "SYNTHETIC-OTHER"
+        ]
+      },
+      "notes": {
+        "alice": null,
+        "bob": {
+          "text": "SYNTHETIC-BOB"
+        },
+        "other": {
+          "text": "SYNTHETIC-OTHER"
+        }
+      },
+      "search": {
+        "alice": [],
+        "bob": [
+          {
+            "text": "SYNTHETIC-BOB"
+          }
+        ],
+        "other": [
+          {
+            "text": "SYNTHETIC-OTHER"
+          }
+        ]
+      },
+      "pending": {
+        "alice": [
+          "approval"
+        ],
+        "bob": [
+          "approval"
+        ]
+      },
+      "effects": 0
+    },
+    "resources": {
+      "registry": "C:\\Users\\kidze\\AppData\\Local\\Temp\\pytest-of-kidze\\pytest-33\\test_store_update_delete_survi0\\host.sqlite",
+      "checkpoints": "C:\\Users\\kidze\\AppData\\Local\\Temp\\pytest-of-kidze\\pytest-33\\test_store_update_delete_survi0\\checkpoints.sqlite",
+      "notes": "C:\\Users\\kidze\\AppData\\Local\\Temp\\pytest-of-kidze\\pytest-33\\test_store_update_delete_survi0\\notes.sqlite"
+    }
+  },
+  "stderr": ""
+}

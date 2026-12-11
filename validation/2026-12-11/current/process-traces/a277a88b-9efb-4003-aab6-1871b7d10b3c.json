@@ -1,0 +1,76 @@
+{
+  "parent_pid": 12828,
+  "child_exit": 0,
+  "observed": {
+    "pid": 46992,
+    "instance": "a277a88b-9efb-4003-aab6-1871b7d10b3c",
+    "mode": "seed",
+    "bundle": {
+      "chats": {
+        "alice": "e24216db-291a-4575-9ffb-42f105a68665",
+        "bob": "98ef6345-3c51-4adb-bc48-9b6cde71cab3",
+        "other": "72a7f5b1-ae2e-47fd-bc97-2830c933eee6"
+      },
+      "actions": {
+        "alice": "443d192f-70fd-45da-a45e-bf0efff1e9fe",
+        "bob": "74659357-7da1-4325-bc03-fc3906bd0ee7"
+      }
+    },
+    "snapshot": {
+      "messages": {
+        "alice": [
+          "SYNTHETIC-ALICE"
+        ],
+        "bob": [
+          "SYNTHETIC-BOB"
+        ],
+        "other": [
+          "SYNTHETIC-OTHER"
+        ]
+      },
+      "notes": {
+        "alice": {
+          "text": "SYNTHETIC-ALICE"
+        },
+        "bob": {
+          "text": "SYNTHETIC-BOB"
+        },
+        "other": {
+          "text": "SYNTHETIC-OTHER"
+        }
+      },
+      "search": {
+        "alice": [
+          {
+            "text": "SYNTHETIC-ALICE"
+          }
+        ],
+        "bob": [
+          {
+            "text": "SYNTHETIC-BOB"
+          }
+        ],
+        "other": [
+          {
+            "text": "SYNTHETIC-OTHER"
+          }
+        ]
+      },
+      "pending": {
+        "alice": [
+          "approval"
+        ],
+        "bob": [
+          "approval"
+        ]
+      },
+      "effects": 0
+    },
+    "resources": {
+      "registry": "C:\\Users\\kidze\\AppData\\Local\\Temp\\pytest-of-kidze\\pytest-33\\test_clean_process_checkpoint_1\\host.sqlite",
+      "checkpoints": "C:\\Users\\kidze\\AppData\\Local\\Temp\\pytest-of-kidze\\pytest-33\\test_clean_process_checkpoint_1\\checkpoints.sqlite",
+      "notes": "C:\\Users\\kidze\\AppData\\Local\\Temp\\pytest-of-kidze\\pytest-33\\test_clean_process_checkpoint_1\\notes.sqlite"
+    }
+  },
+  "stderr": ""
+}

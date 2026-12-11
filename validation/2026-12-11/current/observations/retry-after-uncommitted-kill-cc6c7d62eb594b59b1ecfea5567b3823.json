@@ -1,0 +1,5 @@
+{
+  "outcome": "approved",
+  "effects": 1,
+  "test_id": "lab/test_resilience.py::test_retry_after_kill_before_commit_completes_one_dummy_effect (call)"
+}

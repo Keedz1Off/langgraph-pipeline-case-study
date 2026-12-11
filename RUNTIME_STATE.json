@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-11",
+  "verification": "Local runtime verified; consult actions_url for hosted runs.",
+  "case_base_sha": "5d0a7264a3757b01f1998f68569805a54bc98297",
+  "working_tree_changes": "Local verification snapshot recorded before publication. Consult Git history for publication and GitHub Actions for hosted execution.",
+  "coverage_notice": "Complete selected Python inventory is not complete test or security coverage. Read unbound units and measured branches.",
+  "runs": {
+    "current": {
+      "run_id": "20261211T185715Z-8e9c71a5",
+      "status": "KNOWN_FAIL",
+      "executed_tests": 73,
+      "raw_failed": 3,
+      "source_files": 160,
+      "coverage": {
+        "branch_percent": 14.74,
+        "line_percent": 38.45
+      },
+      "report": "validation/2026-12-11/current/report.md"
+    }
+  },
+  "actions_url": "https://github.com/Keedz1Off/langgraph-pipeline-case-study/actions/workflows/checks.yml"
+}

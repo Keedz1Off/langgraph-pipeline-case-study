@@ -1,0 +1,97 @@
+{
+  "stop_point": "after_action_commit",
+  "marker": {
+    "event": "phase",
+    "pid": 42708,
+    "phase": "after_action_commit",
+    "handle": "9bfb959f-91c3-48ab-8afd-b1a4fd3cb2f0",
+    "approved": true,
+    "host_transaction": false
+  },
+  "worker": {
+    "pid": 42708,
+    "exit_code": 1,
+    "events": [
+      {
+        "event": "phase",
+        "pid": 42708,
+        "phase": "pending_saved",
+        "handle": "9bfb959f-91c3-48ab-8afd-b1a4fd3cb2f0",
+        "approved": null,
+        "host_transaction": false
+      },
+      {
+        "event": "phase",
+        "pid": 42708,
+        "phase": "decision_validated",
+        "handle": "9bfb959f-91c3-48ab-8afd-b1a4fd3cb2f0",
+        "approved": true,
+        "host_transaction": false
+      },
+      {
+        "event": "phase",
+        "pid": 42708,
+        "phase": "effect_attempt",
+        "handle": "9bfb959f-91c3-48ab-8afd-b1a4fd3cb2f0",
+        "approved": true,
+        "host_transaction": false
+      },
+      {
+        "event": "phase",
+        "pid": 42708,
+        "phase": "before_action_commit",
+        "handle": "9bfb959f-91c3-48ab-8afd-b1a4fd3cb2f0",
+        "approved": true,
+        "host_transaction": true
+      },
+      {
+        "event": "phase",
+        "pid": 42708,
+        "phase": "after_action_commit",
+        "handle": "9bfb959f-91c3-48ab-8afd-b1a4fd3cb2f0",
+        "approved": true,
+        "host_transaction": false
+      }
+    ],
+    "stderr": ""
+  },
+  "handle": "9bfb959f-91c3-48ab-8afd-b1a4fd3cb2f0",
+  "after": {
+    "status": "approved",
+    "effect_count": 1,
+    "graph_next": [
+      "approval"
+    ],
+    "graph_values": {
+      "handle": "9bfb959f-91c3-48ab-8afd-b1a4fd3cb2f0",
+      "action": {
+        "operation": "record_demo",
+        "record": "synthetic-only"
+      },
+      "action_digest": "82d1a878bef3f93853b15d10f046a6d23c8612073d0f909162665c7870f785c7"
+    },
+    "note": {
+      "text": "SYNTHETIC-PERSISTED"
+    },
+    "integrity": {
+      "host.sqlite": "ok",
+      "notes.sqlite": "ok",
+      "checkpoints.sqlite": "ok"
+    },
+    "sqlite_settings": {
+      "host.sqlite": {
+        "journal_mode": "delete",
+        "synchronous": 2
+      },
+      "notes.sqlite": {
+        "journal_mode": "delete",
+        "synchronous": 2
+      },
+      "checkpoints.sqlite": {
+        "journal_mode": "wal",
+        "synchronous": 2
+      }
+    }
+  },
+  "test_id": "lab/test_resilience.py::test_terminal_host_status_has_terminal_graph_after_crash (call)"
+}

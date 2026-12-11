@@ -1,0 +1,65 @@
+{
+  "stop_point": "pending_saved",
+  "marker": {
+    "event": "phase",
+    "pid": 34376,
+    "phase": "pending_saved",
+    "handle": "ce70e5f0-204a-48a6-98d6-7987ca559a27",
+    "approved": null,
+    "host_transaction": false
+  },
+  "worker": {
+    "pid": 34376,
+    "exit_code": 1,
+    "events": [
+      {
+        "event": "phase",
+        "pid": 34376,
+        "phase": "pending_saved",
+        "handle": "ce70e5f0-204a-48a6-98d6-7987ca559a27",
+        "approved": null,
+        "host_transaction": false
+      }
+    ],
+    "stderr": ""
+  },
+  "handle": "ce70e5f0-204a-48a6-98d6-7987ca559a27",
+  "after": {
+    "status": "pending",
+    "effect_count": 0,
+    "graph_next": [
+      "approval"
+    ],
+    "graph_values": {
+      "handle": "ce70e5f0-204a-48a6-98d6-7987ca559a27",
+      "action": {
+        "operation": "record_demo",
+        "record": "synthetic-only"
+      },
+      "action_digest": "82d1a878bef3f93853b15d10f046a6d23c8612073d0f909162665c7870f785c7"
+    },
+    "note": {
+      "text": "SYNTHETIC-PERSISTED"
+    },
+    "integrity": {
+      "host.sqlite": "ok",
+      "notes.sqlite": "ok",
+      "checkpoints.sqlite": "ok"
+    },
+    "sqlite_settings": {
+      "host.sqlite": {
+        "journal_mode": "delete",
+        "synchronous": 2
+      },
+      "notes.sqlite": {
+        "journal_mode": "delete",
+        "synchronous": 2
+      },
+      "checkpoints.sqlite": {
+        "journal_mode": "wal",
+        "synchronous": 2
+      }
+    }
+  },
+  "test_id": "lab/test_resilience.py::test_killed_process_sqlite_commit_boundaries[pending_saved-pending-0] (call)"
+}

@@ -1,0 +1,174 @@
+{
+  "decisions": [
+    true,
+    false
+  ],
+  "same_action": true,
+  "schedule": "both reach validated decision; commit worker A then worker B",
+  "workers": [
+    {
+      "pid": 45524,
+      "exit_code": 0,
+      "events": [
+        {
+          "event": "ready",
+          "pid": 45524,
+          "handle": "a5874b55-3777-4c99-8836-382a98b87668"
+        },
+        {
+          "event": "phase",
+          "pid": 45524,
+          "phase": "decision_validated",
+          "handle": "a5874b55-3777-4c99-8836-382a98b87668",
+          "approved": true,
+          "host_transaction": false
+        },
+        {
+          "event": "phase",
+          "pid": 45524,
+          "phase": "effect_attempt",
+          "handle": "a5874b55-3777-4c99-8836-382a98b87668",
+          "approved": true,
+          "host_transaction": false
+        },
+        {
+          "event": "phase",
+          "pid": 45524,
+          "phase": "before_action_commit",
+          "handle": "a5874b55-3777-4c99-8836-382a98b87668",
+          "approved": true,
+          "host_transaction": true
+        },
+        {
+          "event": "phase",
+          "pid": 45524,
+          "phase": "after_action_commit",
+          "handle": "a5874b55-3777-4c99-8836-382a98b87668",
+          "approved": true,
+          "host_transaction": false
+        },
+        {
+          "event": "completed",
+          "pid": 45524,
+          "handle": "a5874b55-3777-4c99-8836-382a98b87668",
+          "outcome": "approved"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "pid": 39292,
+      "exit_code": 0,
+      "events": [
+        {
+          "event": "ready",
+          "pid": 39292,
+          "handle": "a5874b55-3777-4c99-8836-382a98b87668"
+        },
+        {
+          "event": "phase",
+          "pid": 39292,
+          "phase": "decision_validated",
+          "handle": "a5874b55-3777-4c99-8836-382a98b87668",
+          "approved": false,
+          "host_transaction": false
+        },
+        {
+          "event": "phase",
+          "pid": 39292,
+          "phase": "before_action_commit",
+          "handle": "a5874b55-3777-4c99-8836-382a98b87668",
+          "approved": false,
+          "host_transaction": true
+        },
+        {
+          "event": "phase",
+          "pid": 39292,
+          "phase": "after_action_commit",
+          "handle": "a5874b55-3777-4c99-8836-382a98b87668",
+          "approved": false,
+          "host_transaction": false
+        },
+        {
+          "event": "completed",
+          "pid": 39292,
+          "handle": "a5874b55-3777-4c99-8836-382a98b87668",
+          "outcome": "denied"
+        }
+      ],
+      "stderr": ""
+    }
+  ],
+  "after": [
+    {
+      "status": "denied",
+      "effect_count": 1,
+      "graph_next": [],
+      "graph_values": {
+        "handle": "a5874b55-3777-4c99-8836-382a98b87668",
+        "action": {
+          "operation": "record_demo",
+          "record": "synthetic-only"
+        },
+        "action_digest": "82d1a878bef3f93853b15d10f046a6d23c8612073d0f909162665c7870f785c7",
+        "outcome": "denied"
+      },
+      "note": null,
+      "integrity": {
+        "host.sqlite": "ok",
+        "notes.sqlite": "ok",
+        "checkpoints.sqlite": "ok"
+      },
+      "sqlite_settings": {
+        "host.sqlite": {
+          "journal_mode": "delete",
+          "synchronous": 2
+        },
+        "notes.sqlite": {
+          "journal_mode": "delete",
+          "synchronous": 2
+        },
+        "checkpoints.sqlite": {
+          "journal_mode": "wal",
+          "synchronous": 2
+        }
+      }
+    },
+    {
+      "status": "denied",
+      "effect_count": 1,
+      "graph_next": [],
+      "graph_values": {
+        "handle": "a5874b55-3777-4c99-8836-382a98b87668",
+        "action": {
+          "operation": "record_demo",
+          "record": "synthetic-only"
+        },
+        "action_digest": "82d1a878bef3f93853b15d10f046a6d23c8612073d0f909162665c7870f785c7",
+        "outcome": "denied"
+      },
+      "note": null,
+      "integrity": {
+        "host.sqlite": "ok",
+        "notes.sqlite": "ok",
+        "checkpoints.sqlite": "ok"
+      },
+      "sqlite_settings": {
+        "host.sqlite": {
+          "journal_mode": "delete",
+          "synchronous": 2
+        },
+        "notes.sqlite": {
+          "journal_mode": "delete",
+          "synchronous": 2
+        },
+        "checkpoints.sqlite": {
+          "journal_mode": "wal",
+          "synchronous": 2
+        }
+      }
+    }
+  ],
+  "effect_attempts": 1,
+  "test_id": "lab/test_resilience.py::test_overlapping_opposite_decisions_keep_ledger_consistent (call)"
+}

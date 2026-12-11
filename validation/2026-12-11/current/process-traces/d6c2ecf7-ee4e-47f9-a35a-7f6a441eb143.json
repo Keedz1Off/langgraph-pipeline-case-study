@@ -1,0 +1,53 @@
+{
+  "parent_pid": 12828,
+  "child_exit": 0,
+  "observed": {
+    "pid": 7272,
+    "instance": "d6c2ecf7-ee4e-47f9-a35a-7f6a441eb143",
+    "mode": "inspect",
+    "denied": [
+      "other-owner-read",
+      "other-tenant-read",
+      "other-owner-approval",
+      "missing-role-approval"
+    ],
+    "snapshot": {
+      "messages": {
+        "alice": [
+          "SYNTHETIC-ALICE"
+        ],
+        "bob": [
+          "SYNTHETIC-BOB"
+        ],
+        "other": [
+          "SYNTHETIC-OTHER"
+        ]
+      },
+      "notes": {
+        "alice": null,
+        "bob": null,
+        "other": null
+      },
+      "search": {
+        "alice": [],
+        "bob": [],
+        "other": []
+      },
+      "pending": {
+        "alice": [
+          "approval"
+        ],
+        "bob": [
+          "approval"
+        ]
+      },
+      "effects": 0
+    },
+    "resources": {
+      "registry": "C:\\Users\\kidze\\AppData\\Local\\Temp\\pytest-of-kidze\\pytest-33\\test_memory_store_negative_per0\\host.sqlite",
+      "checkpoints": "C:\\Users\\kidze\\AppData\\Local\\Temp\\pytest-of-kidze\\pytest-33\\test_memory_store_negative_per0\\checkpoints.sqlite",
+      "notes": "InMemoryStore"
+    }
+  },
+  "stderr": ""
+}

@@ -1,0 +1,64 @@
+{
+  "parent_pid": 12828,
+  "child_exit": 0,
+  "observed": {
+    "pid": 44516,
+    "instance": "ed3d0426-0a4a-47e2-8e14-eade1948a4b1",
+    "mode": "decide",
+    "outcome": "denied",
+    "snapshot": {
+      "messages": {
+        "alice": [
+          "SYNTHETIC-ALICE"
+        ],
+        "bob": [
+          "SYNTHETIC-BOB"
+        ],
+        "other": [
+          "SYNTHETIC-OTHER"
+        ]
+      },
+      "notes": {
+        "alice": {
+          "text": "SYNTHETIC-ALICE"
+        },
+        "bob": {
+          "text": "SYNTHETIC-BOB"
+        },
+        "other": {
+          "text": "SYNTHETIC-OTHER"
+        }
+      },
+      "search": {
+        "alice": [
+          {
+            "text": "SYNTHETIC-ALICE"
+          }
+        ],
+        "bob": [
+          {
+            "text": "SYNTHETIC-BOB"
+          }
+        ],
+        "other": [
+          {
+            "text": "SYNTHETIC-OTHER"
+          }
+        ]
+      },
+      "pending": {
+        "alice": [],
+        "bob": [
+          "approval"
+        ]
+      },
+      "effects": 0
+    },
+    "resources": {
+      "registry": "C:\\Users\\kidze\\AppData\\Local\\Temp\\pytest-of-kidze\\pytest-33\\test_clean_process_checkpoint_1\\host.sqlite",
+      "checkpoints": "C:\\Users\\kidze\\AppData\\Local\\Temp\\pytest-of-kidze\\pytest-33\\test_clean_process_checkpoint_1\\checkpoints.sqlite",
+      "notes": "C:\\Users\\kidze\\AppData\\Local\\Temp\\pytest-of-kidze\\pytest-33\\test_clean_process_checkpoint_1\\notes.sqlite"
+    }
+  },
+  "stderr": ""
+}

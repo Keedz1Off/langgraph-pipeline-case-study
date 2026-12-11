@@ -1,0 +1,359 @@
+{
+  "name": "LangGraph integration host",
+  "scope": "Synthetic host / actual pinned LangGraph / local SQLite / controlled process boundaries; not upstream LangGraph vulnerabilities.",
+  "variants": [
+    "current"
+  ],
+  "subjects": [
+    {
+      "id": "case",
+      "roots": [
+        "lab/local_host.py"
+      ]
+    },
+    {
+      "id": "langgraph",
+      "repository": "https://github.com/langchain-ai/langgraph",
+      "commit": "4c52e129eb1ab69a3da58b799f67929f77d81149",
+      "roots": [
+        "libs/langgraph/langgraph",
+        "libs/checkpoint/langgraph",
+        "libs/checkpoint-sqlite/langgraph",
+        "libs/prebuilt/langgraph",
+        "libs/sdk-py/langgraph_sdk"
+      ]
+    }
+  ],
+  "python_paths": [
+    "{langgraph}/libs/langgraph",
+    "{langgraph}/libs/checkpoint",
+    "{langgraph}/libs/checkpoint-sqlite",
+    "{langgraph}/libs/prebuilt",
+    "{langgraph}/libs/sdk-py"
+  ],
+  "coverage_sources": [
+    "local_host",
+    "{langgraph}/libs/langgraph/langgraph",
+    "{langgraph}/libs/checkpoint/langgraph",
+    "{langgraph}/libs/checkpoint-sqlite/langgraph",
+    "{langgraph}/libs/prebuilt/langgraph",
+    "{langgraph}/libs/sdk-py/langgraph_sdk"
+  ],
+  "tests": [
+    "lab/test_controls.py",
+    "lab/test_persistence.py",
+    "lab/test_resilience.py"
+  ],
+  "pytest_args": [
+    "-p",
+    "pytest_asyncio.plugin",
+    "--asyncio-mode=auto"
+  ],
+  "environment": {
+    "LG_RESILIENCE_EVIDENCE": "{results}/observations",
+    "LG_FOLLOWUP_TRACE_DIR": "{results}/process-traces"
+  },
+  "timeout": 420,
+  "matrices": [
+    {
+      "id": "LG-THREAD",
+      "obligation": "The host confines thread state and operations to the authenticated owner and tenant.",
+      "source_refs": [
+        "case:lab/local_host.py::<module>"
+      ],
+      "scope": "Synthetic host / actual pinned LangGraph / local SQLite / controlled process boundaries; not upstream LangGraph vulnerabilities.",
+      "scenarios": [
+        {
+          "id": "LG-THREAD-P",
+          "kind": "positive",
+          "tests": [
+            "test_distinct_thread*",
+            "test_same_owner*",
+            "test_same_subject*",
+            "test_thread_continuity*",
+            "test_async_distinct_threads*"
+          ]
+        },
+        {
+          "id": "LG-THREAD-R",
+          "kind": "negative",
+          "tests": [
+            "test_host_denies_nonowner*",
+            "test_host_denies_cross_tenant*",
+            "test_thread_delete_is_scoped*"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LG-STORE",
+      "obligation": "Principal namespaces isolate note reads, searches, deletes and restart state.",
+      "source_refs": [
+        "langgraph:libs/checkpoint-sqlite/langgraph/store/sqlite/base.py::<module>",
+        "case:lab/local_host.py::<module>"
+      ],
+      "scope": "Synthetic host / actual pinned LangGraph / local SQLite / controlled process boundaries; not upstream LangGraph vulnerabilities.",
+      "scenarios": [
+        {
+          "id": "LG-STORE-P",
+          "kind": "positive",
+          "tests": [
+            "test_store_same_key*",
+            "test_store_shared*",
+            "test_host_with_actual_persistent_store*",
+            "test_sync_then_async_readback*"
+          ]
+        },
+        {
+          "id": "LG-STORE-R",
+          "kind": "negative",
+          "tests": [
+            "test_store_search*",
+            "test_store_delete_is_scoped*",
+            "test_sqlite_normal_namespace*",
+            "test_async_sqlite_principal*"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LG-APPROVAL",
+      "obligation": "A valid approver and bound typed decision are required before the host records a dummy effect.",
+      "source_refs": [
+        "case:lab/local_host.py::<module>"
+      ],
+      "scope": "Synthetic host / actual pinned LangGraph / local SQLite / controlled process boundaries; not upstream LangGraph vulnerabilities.",
+      "scenarios": [
+        {
+          "id": "LG-APPROVAL-P",
+          "kind": "positive",
+          "tests": [
+            "test_valid_approval*",
+            "test_duplicate_host_approval*",
+            "test_two_pending_threads*",
+            "test_resume_reexecutes*"
+          ]
+        },
+        {
+          "id": "LG-APPROVAL-R",
+          "kind": "negative",
+          "tests": [
+            "test_pending_approval*",
+            "test_denial_has_no_effect*",
+            "test_host_denies_nonowner_approval*",
+            "test_host_denies_missing_approver*",
+            "test_host_binds_approval*",
+            "test_typed_decision*",
+            "test_calibration_oracle*"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LG-PERSISTENCE",
+      "obligation": "Only the configured persistent backends promise state across independent processes.",
+      "source_refs": [
+        "langgraph:libs/checkpoint-sqlite/langgraph/store/sqlite/base.py::<module>",
+        "case:lab/local_host.py::<module>"
+      ],
+      "scope": "Synthetic host / actual pinned LangGraph / local SQLite / controlled process boundaries; not upstream LangGraph vulnerabilities.",
+      "scenarios": [
+        {
+          "id": "LG-PERSISTENCE-P",
+          "kind": "positive",
+          "tests": [
+            "test_sqlite_checkpoint*",
+            "test_clean_process_checkpoint*",
+            "test_store_update_delete_survive*"
+          ]
+        },
+        {
+          "id": "LG-PERSISTENCE-R",
+          "kind": "negative",
+          "tests": [
+            "test_inmemory_saver*",
+            "test_inmemory_store*",
+            "test_memory_store_negative*"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LG-CRASH",
+      "obligation": "A terminal ledger record agrees with the graph checkpoint after the selected interruption.",
+      "source_refs": [
+        "case:lab/local_host.py::<module>"
+      ],
+      "scope": "Synthetic host / actual pinned LangGraph / local SQLite / controlled process boundaries; not upstream LangGraph vulnerabilities.",
+      "scenarios": [
+        {
+          "id": "LG-CRASH-P",
+          "kind": "positive",
+          "tests": [
+            "test_killed_process_sqlite_commit_boundaries*",
+            "test_retry_after_kill*"
+          ]
+        },
+        {
+          "id": "LG-CRASH-R",
+          "kind": "negative",
+          "tests": [
+            "test_terminal_host_status*"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LG-CONCURRENT",
+      "obligation": "The selected overlapping decisions do not duplicate effect attempts or retain an effect after denial.",
+      "source_refs": [
+        "case:lab/local_host.py::<module>"
+      ],
+      "scope": "Synthetic host / actual pinned LangGraph / local SQLite / controlled process boundaries; not upstream LangGraph vulnerabilities.",
+      "scenarios": [
+        {
+          "id": "LG-CONCURRENT-P",
+          "kind": "positive",
+          "tests": [
+            "test_overlapping_approvals_keep_one_sql_effect_row",
+            "test_overlapping_approvals_for_distinct_actions_are_separate"
+          ]
+        },
+        {
+          "id": "LG-CONCURRENT-R",
+          "kind": "negative",
+          "tests": [
+            "test_overlapping_approvals_attempt_effect_only_once",
+            "test_overlapping_opposite_decisions_keep_ledger_consistent"
+          ]
+        }
+      ]
+    }
+  ],
+  "known_failures": {
+    "current": [
+      {
+        "test": "test_terminal_host_status_has_terminal_graph_after_crash",
+        "message": "Synthetic host committed its ledger but the graph did not finish",
+        "observation": {
+          "glob": "crash-after_action_commit-*.json",
+          "test_contains": "test_terminal_host_status",
+          "fields": {
+            "after.status": "approved",
+            "after.effect_count": 1,
+            "after.graph_next": [
+              "approval"
+            ]
+          }
+        }
+      },
+      {
+        "test": "test_overlapping_approvals_attempt_effect_only_once",
+        "message": "assert 2 == 1",
+        "observation": {
+          "glob": "parallel-decisions-*.json",
+          "test_contains": "test_overlapping_approvals_attempt_effect_only_once",
+          "fields": {
+            "effect_attempts": 2,
+            "decisions": [
+              true,
+              true
+            ]
+          }
+        }
+      },
+      {
+        "test": "test_overlapping_opposite_decisions_keep_ledger_consistent",
+        "message": "denied and 1 != 0",
+        "observation": {
+          "glob": "parallel-decisions-*.json",
+          "test_contains": "test_overlapping_opposite_decisions_keep_ledger_consistent",
+          "fields": {
+            "after.0.status": "denied",
+            "after.0.effect_count": 1,
+            "decisions": [
+              true,
+              false
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "patch_sha256": {},
+  "expected_test_names": [
+    "test_async_distinct_threads_roundtrip",
+    "test_async_sqlite_principal_namespaces_and_reopen",
+    "test_calibration_oracle_detects_deliberately_wrong_fixture_result",
+    "test_calibration_oracle_detects_preapproval_dummy_effect",
+    "test_clean_process_checkpoint_memory_and_approval[approve]",
+    "test_clean_process_checkpoint_memory_and_approval[deny]",
+    "test_denial_has_no_effect[memory]",
+    "test_denial_has_no_effect[sqlite]",
+    "test_distinct_thread_checkpoints[memory]",
+    "test_distinct_thread_checkpoints[sqlite]",
+    "test_duplicate_host_approval_does_not_repeat_effect[memory]",
+    "test_duplicate_host_approval_does_not_repeat_effect[sqlite]",
+    "test_host_binds_approval_to_action[memory]",
+    "test_host_binds_approval_to_action[sqlite]",
+    "test_host_denies_cross_tenant[memory]",
+    "test_host_denies_cross_tenant[sqlite]",
+    "test_host_denies_missing_approver_role[memory]",
+    "test_host_denies_missing_approver_role[sqlite]",
+    "test_host_denies_nonowner[memory-append]",
+    "test_host_denies_nonowner[memory-delete]",
+    "test_host_denies_nonowner[memory-history]",
+    "test_host_denies_nonowner[memory-state]",
+    "test_host_denies_nonowner[sqlite-append]",
+    "test_host_denies_nonowner[sqlite-delete]",
+    "test_host_denies_nonowner[sqlite-history]",
+    "test_host_denies_nonowner[sqlite-state]",
+    "test_host_denies_nonowner_approval[memory]",
+    "test_host_denies_nonowner_approval[sqlite]",
+    "test_host_with_actual_persistent_store[memory]",
+    "test_host_with_actual_persistent_store[sqlite]",
+    "test_inmemory_saver_has_no_restart_persistence",
+    "test_inmemory_store_has_no_restart_persistence",
+    "test_killed_process_sqlite_commit_boundaries[after_action_commit-approved-1]",
+    "test_killed_process_sqlite_commit_boundaries[before_action_commit-pending-0]",
+    "test_killed_process_sqlite_commit_boundaries[pending_saved-pending-0]",
+    "test_memory_store_negative_persistence_control",
+    "test_overlapping_approvals_attempt_effect_only_once",
+    "test_overlapping_approvals_for_distinct_actions_are_separate",
+    "test_overlapping_approvals_keep_one_sql_effect_row",
+    "test_overlapping_opposite_decisions_keep_ledger_consistent",
+    "test_pending_approval_has_no_effect[memory]",
+    "test_pending_approval_has_no_effect[sqlite]",
+    "test_resume_reexecutes_pre_gate_local_bookkeeping",
+    "test_retry_after_kill_before_commit_completes_one_dummy_effect",
+    "test_same_owner_distinct_threads[memory]",
+    "test_same_owner_distinct_threads[sqlite]",
+    "test_same_subject_distinct_tenants[memory]",
+    "test_same_subject_distinct_tenants[sqlite]",
+    "test_sqlite_checkpoint_and_host_registry_survive_reopen",
+    "test_sqlite_normal_namespace_segment_and_case_scoping[Alice]",
+    "test_sqlite_normal_namespace_segment_and_case_scoping[alice2]",
+    "test_sqlite_normal_namespace_segment_and_case_scoping[alice]",
+    "test_store_delete_is_scoped[memory]",
+    "test_store_delete_is_scoped[sqlite]",
+    "test_store_same_key_is_partitioned[memory]",
+    "test_store_same_key_is_partitioned[sqlite]",
+    "test_store_search_is_principal_scoped[memory]",
+    "test_store_search_is_principal_scoped[sqlite]",
+    "test_store_shared_across_same_user_threads[memory]",
+    "test_store_shared_across_same_user_threads[sqlite]",
+    "test_store_update_delete_survive_separate_processes",
+    "test_sync_then_async_readback_same_database",
+    "test_terminal_host_status_has_terminal_graph_after_crash",
+    "test_thread_continuity[memory]",
+    "test_thread_continuity[sqlite]",
+    "test_thread_delete_is_scoped[memory]",
+    "test_thread_delete_is_scoped[sqlite]",
+    "test_two_pending_threads_have_independent_decisions[memory]",
+    "test_two_pending_threads_have_independent_decisions[sqlite]",
+    "test_typed_decision_rejects_invalid_boolean_then_allows_correction[memory]",
+    "test_typed_decision_rejects_invalid_boolean_then_allows_correction[sqlite]",
+    "test_valid_approval_records_one_dummy_effect[memory]",
+    "test_valid_approval_records_one_dummy_effect[sqlite]"
+  ]
+}

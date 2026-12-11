@@ -1,0 +1,89 @@
+{
+  "stop_point": "before_action_commit",
+  "marker": {
+    "event": "phase",
+    "pid": 46704,
+    "phase": "before_action_commit",
+    "handle": "85c1d9db-3068-412d-aedd-ac4a24675197",
+    "approved": true,
+    "host_transaction": true
+  },
+  "worker": {
+    "pid": 46704,
+    "exit_code": 1,
+    "events": [
+      {
+        "event": "phase",
+        "pid": 46704,
+        "phase": "pending_saved",
+        "handle": "85c1d9db-3068-412d-aedd-ac4a24675197",
+        "approved": null,
+        "host_transaction": false
+      },
+      {
+        "event": "phase",
+        "pid": 46704,
+        "phase": "decision_validated",
+        "handle": "85c1d9db-3068-412d-aedd-ac4a24675197",
+        "approved": true,
+        "host_transaction": false
+      },
+      {
+        "event": "phase",
+        "pid": 46704,
+        "phase": "effect_attempt",
+        "handle": "85c1d9db-3068-412d-aedd-ac4a24675197",
+        "approved": true,
+        "host_transaction": false
+      },
+      {
+        "event": "phase",
+        "pid": 46704,
+        "phase": "before_action_commit",
+        "handle": "85c1d9db-3068-412d-aedd-ac4a24675197",
+        "approved": true,
+        "host_transaction": true
+      }
+    ],
+    "stderr": ""
+  },
+  "handle": "85c1d9db-3068-412d-aedd-ac4a24675197",
+  "after": {
+    "status": "pending",
+    "effect_count": 0,
+    "graph_next": [
+      "approval"
+    ],
+    "graph_values": {
+      "handle": "85c1d9db-3068-412d-aedd-ac4a24675197",
+      "action": {
+        "operation": "record_demo",
+        "record": "synthetic-only"
+      },
+      "action_digest": "82d1a878bef3f93853b15d10f046a6d23c8612073d0f909162665c7870f785c7"
+    },
+    "note": {
+      "text": "SYNTHETIC-PERSISTED"
+    },
+    "integrity": {
+      "host.sqlite": "ok",
+      "notes.sqlite": "ok",
+      "checkpoints.sqlite": "ok"
+    },
+    "sqlite_settings": {
+      "host.sqlite": {
+        "journal_mode": "delete",
+        "synchronous": 2
+      },
+      "notes.sqlite": {
+        "journal_mode": "delete",
+        "synchronous": 2
+      },
+      "checkpoints.sqlite": {
+        "journal_mode": "wal",
+        "synchronous": 2
+      }
+    }
+  },
+  "test_id": "lab/test_resilience.py::test_retry_after_kill_before_commit_completes_one_dummy_effect (call)"
+}

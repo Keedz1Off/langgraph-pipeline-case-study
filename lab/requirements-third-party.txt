@@ -1,17 +1,17 @@
-PyYAML==6.0.3
-Pygments==2.21.0
+# Tested Python 3.12 environment. Install target source metadata separately, without dependencies.
 aiosqlite==0.22.1
 annotated-types==0.8.0
 anyio==4.15.1
 certifi==2026.10.23
 charset-normalizer==3.5.2
 colorama==0.4.6
+coverage==7.13.4
 distro==1.9.0
 h11==0.16.0
-httpcore2==2.16.0
 httpcore==1.0.9
-httpx2==2.16.0
+httpcore2==2.16.0
 httpx==0.28.1
+httpx2==2.16.0
 idna==3.20
 iniconfig==2.3.1
 jsonpatch==1.36
@@ -25,11 +25,13 @@ packaging==26.3
 pluggy==1.7.0
 pydantic==2.14.1
 pydantic_core==2.50.1
+Pygments==2.21.0
+pytest==9.1.1
 pytest-asyncio==1.4.0
 pytest-mock==3.17.0
-pytest==9.1.1
-requests-toolbelt==1.0.0
+PyYAML==6.0.3
 requests==2.34.2
+requests-toolbelt==1.0.0
 ruff==0.17.2
 sniffio==1.3.1
 sqlite-vec==0.1.9

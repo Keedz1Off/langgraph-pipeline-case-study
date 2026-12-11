@@ -1,13 +1,15 @@
-# AI context: LangGraph integration host
+# AI handoff: LangGraph integration host
 
-Reviewed documentation snapshot: 2026-12-04. Read `GUIDE.md`, `MATRICES.md`, `README.md`, and the linked source/evidence before making a claim.
+Implementation update: 2026-12-11. Read `README.md`, `GUIDE.md`, `security/live.json` and `RUNTIME_STATE.json` first.
 
-- Classification: Three consistency failures in a synthetic application.
-- Recorded observation: The synthetic host had checkpoint/ledger disagreement, duplicate execution attempts and an execution record after denial.
-- Current CI mode: Saved-evidence checks; local runtime lab also shipped.
-- Limits: Исторический локальный run: 70 passes / 3 failures из 73 cases. Это гарантии конкретного host-приложения; не три доказанные уязвимости LangGraph.
-- Catalog source snapshot: `0a43cf5efa40c77459eca2aa3411a489cb6bec91`; target revisions are recorded separately in the case.
-- Main method and full portfolio state: https://github.com/Keedz1Off/MatrixBound/blob/main/AI_CONTEXT.md
-- Graph: green = normal, pink = negative; color is not pass/fail. PLANNED = execution unconfirmed. GRAPH.md contains the picture and legend; source records remain in docs/graph-scenarios.json.
-
-This file is not a live run result. Inspect current HEAD and Actions for a new execution claim. Preserve historical evidence and distinguish local fixes, known bugs, original findings and seeded faults. Refresh the readable matrix view with `python scripts/render_matrix_view.py`; check it using `--check`.
+- `An authored synthetic approval host using actual pinned LangGraph and SQLite, with process termination, restart and overlapping decisions.`
+- Source pins: `security/live.json`. Real target tests: `lab/`. Environment: Python 3.12.
+- `security/run.py` inventories the selected production Python source roots, reviews changes against the immutable case Git base, runs real tests, saves new observations/coverage and enforces verdicts.
+- `security/decisions.json` is an append-only before/after-hash decision journal. Never mass-approve changed units; read code, path, rule and oracle. New scenario/matrix IDs must be new relative to base.
+- All executable matrices run; no automatic LLM semantic reviewer or full-security-coverage claim.
+- Exact named known failures remain raw failures with `KNOWN_FAIL`. Missing/changed/stale results and unavailable environments block. `--strict` rejects known failures too.
+- Historical `evidence/` and `matrices/` measurements are retained and are not runtime behavior inputs. The existing graph is a historical catalog map.
+- Failures concern this integration host, not established upstream LangGraph vulnerabilities. Effects are dummy SQL records. Concurrent cases initialize schema before racing decisions; concurrent cold schema setup is outside the experiment.
+- Read unbound units and measured coverage. Do not equate complete inventory with complete audit. No new upstream-vulnerability or released-fix claim without evidence.
+- Local verification and hosted execution are separate. Check RUNTIME_STATE.json and the actual GitHub Actions run; never claim an unobserved hosted result.
+- User supplied Layered Boundary Matrices instructions; credit Sera5imSec. Do not copy private source, implement the learner's library, push, merge or deploy as an incidental task.
